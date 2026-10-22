@@ -1,0 +1,35 @@
+# Python & Virtual Environments
+backend_venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+dist-ssr/
+*.local
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Database & logs
+*.db
+*.sqlite3
+*.log
+logs/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Leftover / temp folders
+RetailEYE/

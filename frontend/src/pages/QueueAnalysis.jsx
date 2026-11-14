@@ -28,7 +28,7 @@ import KpiCard from '../components/common/KpiCard';
 import CameraFeedCanvas from '../components/common/CameraFeedCanvas';
 
 export default function QueueAnalysis({ queueData }) {
-  const [thresholdLimit, setThresholdLimit] = useState(4);
+  const thresholdLimit = queueData?.threshold ?? 4;
 
   const kpis = queueData?.kpis || {
     total_in_queue: 5,
@@ -60,7 +60,7 @@ export default function QueueAnalysis({ queueData }) {
       {/* Top Header */}
       <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-800">Checkout Queue Intelligence</h2>
+          <h2 className="text-lg font-bold text-slate-800">Queue Intelligence</h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Automated cashier queue length monitoring, waiting time prediction, and bottleneck alerts.
           </p>
@@ -243,7 +243,7 @@ export default function QueueAnalysis({ queueData }) {
               <span className="w-3 h-0.5 bg-emerald-500 inline-block"></span> Counter 3
             </span>
             <span className="flex items-center gap-1.5 font-medium text-rose-600">
-              <span className="w-3 h-0.5 bg-rose-500 inline-block border-b border-dashed"></span> Threshold (4)
+              <span className="w-3 h-0.5 bg-rose-500 inline-block border-b border-dashed"></span> Threshold ({thresholdLimit})
             </span>
           </div>
         </div>
@@ -263,7 +263,7 @@ export default function QueueAnalysis({ queueData }) {
                   fontSize: '12px'
                 }}
               />
-              <ReferenceLine y={thresholdLimit} stroke="#ef4444" strokeDasharray="4 4" label={{ value: 'Alert Limit (4)', fill: '#ef4444', fontSize: 10 }} />
+              <ReferenceLine y={thresholdLimit} stroke="#ef4444" strokeDasharray="4 4" label={{ value: `Alert limit (${thresholdLimit})`, fill: '#ef4444', fontSize: 10 }} />
               <Line type="monotone" dataKey="counter_1" stroke="#2563eb" strokeWidth={2} name="Counter 1" dot={{ r: 3 }} />
               <Line type="monotone" dataKey="counter_2" stroke="#f59e0b" strokeWidth={2.5} name="Counter 2" dot={{ r: 4 }} />
               <Line type="monotone" dataKey="counter_3" stroke="#10b981" strokeWidth={2} name="Counter 3" dot={{ r: 3 }} />

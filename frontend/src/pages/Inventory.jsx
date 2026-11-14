@@ -33,10 +33,9 @@ export default function Inventory({ inventoryData, onAcknowledgeAlert, onNavigat
 
   const rawItems = inventoryData?.items || [];
 
-  const handleAcknowledge = (id) => {
-    setAcknowledgedItems(prev => new Set([...prev, id]));
-    if (onAcknowledgeAlert) {
-      onAcknowledgeAlert(id);
+  const handleAcknowledge = async (id) => {
+    if (onAcknowledgeAlert && await onAcknowledgeAlert(id)) {
+      setAcknowledgedItems(prev => new Set([...prev, id]));
     }
   };
 

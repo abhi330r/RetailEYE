@@ -13,7 +13,9 @@ const BASE_URL = '/api';
 async function safeFetch(url, fallbackData, options = {}) {
   try {
     const res = await fetch(`${BASE_URL}${url}`, {
+      cache: "no-store",
       ...options,
+      signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(5000)]) : AbortSignal.timeout(5000),
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers || {})
@@ -24,8 +26,7 @@ async function safeFetch(url, fallbackData, options = {}) {
     }
     return await res.json();
   } catch (err) {
-    // Graceful fallback to mock data
-    // console.info(`Using local prototype data for ${url}:`, err.message);
+    if (options.method && options.method !== "GET") throw err;
     return fallbackData;
   }
 }
@@ -48,14 +49,14 @@ export const RetailEyeAPI = {
   },
 
   // Real-Time Video Processing & Tracking Analytics
-  async getCurrentAnalytics() {
+  async getCurrentAnalytics(options = {}) {
     return safeFetch('/analytics/current', {
       current_customers: 0,
       active_tracks: 0,
       unique_tracks_seen: 0,
       processing_fps: 0.0,
-      video_status: 'stopped'
-    });
+      video_status: 'offline', stream_fps: 0, error_message: null
+    }, options);
   },
 
   // Dashboard Overview

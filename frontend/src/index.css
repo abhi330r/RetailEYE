@@ -53,3 +53,7 @@ body {
 .scanline {
   animation: scanline 4s linear infinite;
 }
+
+main { min-inline-size: 0; }
+main :is(h2,h3,h4,p,button,td,th) { overflow-wrap: anywhere; }
+main :is(.grid,.flex) > * { min-inline-size: 0; }

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { RetailEyeAPI } from '../services/api';
 import {
   FileSpreadsheet,
   Download,
@@ -28,13 +29,25 @@ import {
 } from 'recharts';
 
 export default function Reports({ reportsData }) {
-  const [dateFilter, setDateFilter] = useState('7d');
+  const [dateFilter, setDateFilter] = useState('today');
+  const [report, setReport] = useState(reportsData);
+  const [reportError, setReportError] = useState('');
+  useEffect(() => {
+    let active = true;
+    let timer;
+    const refresh = async () => {
+      const data = await RetailEyeAPI.getReports(dateFilter);
+      if (active) { setReport(data); timer = setTimeout(refresh, 5000); }
+    };
+    refresh();
+    return () => { active = false; clearTimeout(timer); };
+  }, [dateFilter]);
   const [customStart, setCustomStart] = useState('2026-09-24');
   const [customEnd, setCustomEnd] = useState('2026-10-01');
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedTimestamp, setGeneratedTimestamp] = useState('Oct 1, 2026 • 16:45 PM');
+  const [generatedTimestamp, setGeneratedTimestamp] = useState(() => new Date().toLocaleString());
 
-  const summary = reportsData?.summary || {
+  const summary = report?.summary || {
     range: dateFilter,
     total_footfall: dateFilter === 'today' ? 1482 : (dateFilter === '7d' ? 9840 : 42150),
     avg_dwell_time: "14.2 min",
@@ -44,7 +57,7 @@ export default function Reports({ reportsData }) {
     busiest_zone: "Aisle 1 — Groceries & Snacks (26% traffic)"
   };
 
-  const dailyData = reportsData?.daily_breakdown || [
+  const dailyData = report?.daily_breakdown || [
     { day: "Mon", footfall: 1280, avg_wait: 2.1, stock_alerts: 3 },
     { day: "Tue", footfall: 1340, avg_wait: 2.4, stock_alerts: 2 },
     { day: "Wed", footfall: 1410, avg_wait: 2.0, stock_alerts: 4 },
@@ -54,7 +67,7 @@ export default function Reports({ reportsData }) {
     { day: "Sun", footfall: 1890, avg_wait: 3.4, stock_alerts: 5 },
   ];
 
-  const dwellByZone = reportsData?.dwell_by_zone || [
+  const dwellByZone = report?.dwell_by_zone || [
     { zone: "Aisle 1 (Groceries)", mins: 16.4 },
     { zone: "Aisle 2 (Dairy)", mins: 11.2 },
     { zone: "Aisle 3 (Household)", mins: 8.5 },
@@ -62,13 +75,14 @@ export default function Reports({ reportsData }) {
     { zone: "Entrance Foyer", mins: 2.1 },
   ];
 
-  const handleGenerateReport = () => {
+  const handleGenerateReport = async () => {
     setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
-      const now = new Date();
-      setGeneratedTimestamp(now.toLocaleDateString() + ' • ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 500);
+    setReportError('');
+    try {
+      setReport(await RetailEyeAPI.getReports(dateFilter));
+      setGeneratedTimestamp(new Date().toLocaleString());
+    } catch { setReportError('Report could not be loaded. Please retry.'); }
+    finally { setIsGenerating(false); }
   };
 
   // Download real formatted CSV
@@ -92,7 +106,7 @@ export default function Reports({ reportsData }) {
       csvContent += `${row.day},${row.footfall},${row.avg_wait},${row.stock_alerts}\n`;
     });
 
-    const encodedUri = encodeURI(csvContent);
+    const encodedUri = "data:text/csv;charset=utf-8," + encodeURIComponent(csvContent.replace("data:text/csv;charset=utf-8,", ""));
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
     link.setAttribute("download", `RetailEye_Intelligence_Report_${dateFilter}.csv`);
@@ -108,6 +122,7 @@ export default function Reports({ reportsData }) {
 
   return (
     <div className="space-y-6">
+      {reportError && <p role="alert">{reportError}</p>}
       {/* Top Header & Actions */}
       <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -160,8 +175,7 @@ export default function Reports({ reportsData }) {
           {[
             { id: 'today', label: 'Today' },
             { id: '7d', label: 'Last 7 Days' },
-            { id: '30d', label: 'Last 30 Days' },
-            { id: 'custom', label: 'Custom Range' }
+            { id: '30d', label: 'Last 30 Days' }
           ].map((tab) => (
             <button
               key={tab.id}

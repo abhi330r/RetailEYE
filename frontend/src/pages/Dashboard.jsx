@@ -1,442 +1,64 @@
-import React, { useState } from 'react';
-import {
-  Users,
-  Footprints,
-  Clock,
-  Users2,
-  PackageMinus,
-  ArrowRight,
-  TrendingUp,
-  AlertTriangle,
-  AlertCircle,
-  CheckCircle2,
-  Activity,
-  Layers,
-  ShoppingBag,
-  ExternalLink,
-  Cpu
-} from 'lucide-react';
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  Legend
-} from 'recharts';
-
-import KpiCard from '../components/common/KpiCard';
+import React from 'react';
+import { Activity, ArrowRight, Bell, Camera, Check, ChevronRight, Fingerprint, ScanLine, Users, Video } from 'lucide-react';
 import CameraFeedCanvas from '../components/common/CameraFeedCanvas';
+import { monitoringMetrics } from '../services/monitoring';
+import { useVideoSession } from '../services/VideoSessionContext';
+import { liveMetrics } from '../services/liveMetrics';
+import './dashboard.css';
 
-export default function Dashboard({
-  dashboardData,
-  onNavigate,
-  selectedCamera = 'cam_01',
-  setSelectedCamera,
-  realtimeAnalytics = null
-}) {
-  const [trendFilter, setTrendFilter] = useState('both'); // 'today', 'yesterday', 'both'
+const CAMERA_LABELS = { cam_01: 'Camera 1 — Entrance', cam_02: 'Camera 2 — Aisle (Groceries)', cam_03: 'Camera 3 — Checkout' };
+const STATUS_LABELS = { empty: 'No Video', ready: 'Ready', processing: 'Processing', paused: 'Paused', stopped: 'Stopped', completed: 'Completed', error: 'Error', offline: 'Offline' };
+const number = value => Number.isFinite(value) ? value.toLocaleString('en-IN') : '--';
 
-  const kpis = dashboardData?.kpis || {};
-  const trendData = dashboardData?.footfall_trend || [];
-  const zones = dashboardData?.zones || [];
-  const queueStatus = dashboardData?.queue_status || {};
-  const inventorySummary = dashboardData?.inventory_summary || {};
-  const recentAlerts = dashboardData?.recent_alerts || [];
 
-  const currentCount = realtimeAnalytics?.current_customers ?? (kpis.current_customers?.value || 0);
-  const uniqueSeen = realtimeAnalytics?.unique_tracks_seen ?? 0;
-  const activeTracks = realtimeAnalytics?.active_tracks ?? 0;
-  const fpsValue = realtimeAnalytics?.processing_fps ?? 0.0;
-  const videoStatus = (realtimeAnalytics?.video_status || 'PROCESSING').toUpperCase();
-  const isVideoProcessing = realtimeAnalytics?.video_status === 'processing';
+function StatusBadge({ status, initializing = false }) {
+  return <span className={`rd-status rd-status-${status || 'empty'}`}><span />{initializing ? 'Starting' : STATUS_LABELS[status] || 'No Video'}</span>;
+}
 
-  return (
-    <div className="space-y-6">
-      {/* 1. TOP KPI CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <KpiCard
-          title="Current Customers"
-          value={currentCount}
-          change={isVideoProcessing ? `${activeTracks} active tracks` : "Live Stream"}
-          isPositive={true}
-          subtext="Detected in current frame"
-          icon={Users}
-          accentColor="blue"
-          onClick={() => onNavigate('live_view')}
-        />
-        <KpiCard
-          title="Unique Tracks Seen"
-          value={uniqueSeen}
-          change="Session Total"
-          isPositive={true}
-          subtext="Distinct tracker IDs observed"
-          icon={Footprints}
-          accentColor="emerald"
-          onClick={() => onNavigate('live_view')}
-        />
-        <KpiCard
-          title="Active Tracks"
-          value={activeTracks}
-          change="BoT-SORT"
-          isPositive={true}
-          subtext="Tracked persons with valid IDs"
-          icon={Users2}
-          accentColor="indigo"
-          onClick={() => onNavigate('live_view')}
-        />
-        <KpiCard
-          title="Processing FPS"
-          value={`${fpsValue} FPS`}
-          change={fpsValue > 0 ? "Real-time AI" : "Standby"}
-          isPositive={fpsValue > 0}
-          subtext="Actual YOLO11n inference rate"
-          icon={Activity}
-          accentColor="amber"
-          onClick={() => onNavigate('live_view')}
-        />
-        <KpiCard
-          title="Video Status"
-          value={videoStatus}
-          change={isVideoProcessing ? "YOLO11n + BoT-SORT" : "Stopped"}
-          isPositive={isVideoProcessing}
-          subtext="Local edge video pipeline"
-          icon={Cpu}
-          accentColor={isVideoProcessing ? "emerald" : "rose"}
-          onClick={() => onNavigate('live_view')}
-        />
-      </div>
+function MetricCard({ title, value, description, icon: Icon, tone = 'blue', badge, status }) {
+  return <article className={`rd-metric rd-tone-${tone}`}>
+    <div className="rd-metric-label"><span>{title}</span><Icon size={17} aria-hidden="true" /></div>
+    <div className={`rd-metric-value ${status ? 'rd-metric-text' : ''}`}>{value}{badge && <span className="rd-metric-badge">{badge}</span>}</div>
+    <p>{description}</p>
+  </article>;
+}
 
-      {/* 2. MAIN DASHBOARD GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column (8 cols): Live Store View + Footfall Trend */}
-        <div className="lg:col-span-8 space-y-6">
-          {/* A. LIVE STORE VIEW */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <h3 className="font-bold text-slate-800 text-base">Live Store View</h3>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-700">
-                  AI Edge Node #1
-                </span>
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                  isVideoProcessing ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
-                }`}>
-                  {videoStatus}
-                </span>
-              </div>
-              <button
-                onClick={() => onNavigate('live_view')}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
-              >
-                <span>Full CCTV Wall</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+function CameraOverviewCard({ id, snapshot, online, onView }) {
+  const metrics = monitoringMetrics(snapshot, online);
+  return <article className="rd-camera-card" aria-label={CAMERA_LABELS[id]}>
+    <div className="rd-camera-heading"><Camera size={16} aria-hidden="true" /><h3>{CAMERA_LABELS[id]}</h3><span className="rd-camera-number">{id.toUpperCase()}</span></div>
+    <div className="rd-camera-details rd-camera-connection"><StatusBadge status={online ? snapshot?.video_status : 'offline'} initializing={snapshot?.initializing} /><span>{online ? 'Server connected' : 'Server offline'}</span></div>
+    <CameraFeedCanvas key={id} selectedCamera={id} realtimeAnalytics={snapshot} showControls={false} presentation="dashboard" height="rd-camera-thumbnail" emptyContent={!snapshot?.video_id && <div className="rd-empty-feed p-6 text-center"><Camera className="mx-auto mb-3" /><p>No Video Selected</p><p className="mt-2 text-xs">Select a video in Live View.</p></div>} />
+    <dl className="rd-camera-ai">
+      <div><dt>Live People</dt><dd>{metrics.people}</dd></div>
+      <div><dt>Unique IDs (Session)</dt><dd>{metrics.unique}</dd></div>
+      <div><dt>Detection FPS</dt><dd>{metrics.detectionFps}</dd></div>
+      <div className="rd-camera-ids"><dt>Active Tracking IDs</dt><dd>{metrics.available ? metrics.ids.length ? metrics.ids.map(id => `#${id}`).join(', ') : 'None' : '--'}</dd></div>
+    </dl>
+    <button type="button" className="rd-camera-view" onClick={() => onView(id)}>Open in Live View<ArrowRight size={15} aria-hidden="true" /></button>
+  </article>;
+}
 
-            {/* Live Camera with Bounding Boxes & BoT-SORT tracking */}
-            <CameraFeedCanvas
-              selectedCamera={selectedCamera}
-              onSelectCamera={setSelectedCamera}
-              height="h-72 sm:h-84 md:h-96"
-              realtimeAnalytics={realtimeAnalytics}
-            />
-          </div>
-
-          {/* B. FOOTFALL TREND */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 mb-4 border-b border-slate-100 gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-slate-800 text-base">Footfall Trend</h3>
-                  <span className="text-xs text-slate-400 font-medium">Hourly Traffic Patterns</span>
-                </div>
-                <p className="text-xs text-slate-500 mt-0.5">Peak hour detected between 17:00 – 19:00 (Evening Rush)</p>
-              </div>
-
-              {/* Chart Filters */}
-              <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg text-xs font-semibold">
-                <button
-                  onClick={() => setTrendFilter('both')}
-                  className={`px-3 py-1 rounded-md transition cursor-pointer ${
-                    trendFilter === 'both' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Both
-                </button>
-                <button
-                  onClick={() => setTrendFilter('today')}
-                  className={`px-3 py-1 rounded-md transition cursor-pointer ${
-                    trendFilter === 'today' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Today Only
-                </button>
-                <button
-                  onClick={() => setTrendFilter('yesterday')}
-                  className={`px-3 py-1 rounded-md transition cursor-pointer ${
-                    trendFilter === 'yesterday' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Yesterday
-                </button>
-              </div>
-            </div>
-
-            {/* Recharts Area Chart */}
-            <div className="h-64 sm:h-72 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorToday" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="5%" stopColor="#2563eb" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="colorYesterday" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="5%" stopColor="#94a3b8" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#94a3b8" stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                  <XAxis dataKey="hour" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#0f172a',
-                      borderRadius: '8px',
-                      border: '1px solid #334155',
-                      color: '#fff',
-                      fontSize: '12px'
-                    }}
-                  />
-                  {(trendFilter === 'both' || trendFilter === 'today') && (
-                    <Area
-                      type="monotone"
-                      dataKey="today"
-                      stroke="#2563eb"
-                      strokeWidth={2.5}
-                      fillOpacity={1}
-                      fill="url(#colorToday)"
-                      name="Today (Shoppers)"
-                    />
-                  )}
-                  {(trendFilter === 'both' || trendFilter === 'yesterday') && (
-                    <Area
-                      type="monotone"
-                      dataKey="yesterday"
-                      stroke="#94a3b8"
-                      strokeWidth={2}
-                      strokeDasharray="4 4"
-                      fillOpacity={1}
-                      fill="url(#colorYesterday)"
-                      name="Yesterday"
-                    />
-                  )}
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column (4 cols): Area-wise, Queue, Inventory, Recent Alerts */}
-        <div className="lg:col-span-4 space-y-6">
-          {/* C. AREA-WISE FOOTFALL */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-800 text-sm">Area-Wise Footfall</h3>
-              <button
-                onClick={() => onNavigate('shopper_analytics')}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-              >
-                Heatmap →
-              </button>
-            </div>
-            <div className="space-y-3">
-              {zones.map((zone, idx) => (
-                <div key={idx} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700">{zone.name}</span>
-                    <span className="text-slate-500 font-mono">
-                      {zone.visits || zone.footfall} visits ({zone.percentage || zone.traffic_share}%)
-                    </span>
-                  </div>
-                  {/* Progress Bar */}
-                  <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${zone.percentage || zone.traffic_share}%`,
-                        backgroundColor: zone.color || '#3b82f6'
-                      }}
-                    ></div>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-400">
-                    <span>Avg Dwell: {zone.dwell || `${zone.avg_dwell_time_mins} min`}</span>
-                    <span className="font-semibold text-slate-500">{zone.level || zone.occupancy_level} Traffic</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* D. QUEUE STATUS */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <h3 className="font-bold text-slate-800 text-sm">Queue Status</h3>
-                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-700">
-                  {queueStatus.status || "Moderate"}
-                </span>
-              </div>
-              <button
-                onClick={() => onNavigate('queue_analysis')}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-              >
-                Details →
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 mb-3 text-center">
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Total Waiting</span>
-                <span className="text-lg font-bold text-slate-800 font-mono">
-                  {queueStatus.total_in_queue || 5} people
-                </span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Avg Wait Time</span>
-                <span className="text-lg font-bold text-blue-600 font-mono">
-                  {queueStatus.avg_wait || "2.3 min"}
-                </span>
-              </div>
-            </div>
-
-            {/* Counter Lanes List */}
-            <div className="space-y-2">
-              {(queueStatus.counters || [
-                { name: "Counter 1 (Express)", count: 1, wait: "1.2 min", status: "normal" },
-                { name: "Counter 2 (Standard)", count: 3, wait: "3.5 min", status: "moderate" },
-                { name: "Counter 3 (Card Pay)", count: 1, wait: "1.0 min", status: "normal" }
-              ]).map((c, idx) => (
-                <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100 text-xs">
-                  <span className="font-medium text-slate-700">{c.name}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-800">{c.count} in line</span>
-                    <span className={`w-2 h-2 rounded-full ${c.status === 'moderate' ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* E. INVENTORY ALERTS */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-800 text-sm">Inventory Alerts</h3>
-              <button
-                onClick={() => onNavigate('inventory')}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-              >
-                Shelves →
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 mb-3 text-center text-xs">
-              <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-100">
-                <span className="text-[10px] text-emerald-600 block uppercase font-bold">Normal</span>
-                <span className="text-base font-extrabold text-emerald-700">
-                  {inventorySummary.normal || 5}
-                </span>
-              </div>
-              <div className="p-2 rounded-lg bg-amber-50 border border-amber-100">
-                <span className="text-[10px] text-amber-600 block uppercase font-bold">Low Stock</span>
-                <span className="text-base font-extrabold text-amber-700">
-                  {inventorySummary.low_stock || 3}
-                </span>
-              </div>
-              <div className="p-2 rounded-lg bg-rose-50 border border-rose-100">
-                <span className="text-[10px] text-rose-600 block uppercase font-bold">Out Stock</span>
-                <span className="text-base font-extrabold text-rose-700">
-                  {inventorySummary.out_of_stock || 1}
-                </span>
-              </div>
-            </div>
-
-            {/* Quick alert items */}
-            <div className="space-y-2 text-xs">
-              <div className="p-2 rounded-lg bg-red-50/70 border border-red-200 flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-red-900 block">Cold Pressed Olive Oil 500ml</span>
-                  <span className="text-[10px] text-red-700">Shelf Tier 3 • 0 units left</span>
-                </div>
-                <span className="px-1.5 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase">
-                  Empty
-                </span>
-              </div>
-              <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-amber-900 block">Whole Milk 1L</span>
-                  <span className="text-[10px] text-amber-700">Dairy Rack • 2 units left</span>
-                </div>
-                <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-800 text-[10px] font-bold uppercase">
-                  Low
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* F. RECENT ALERTS STREAM */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-              <div className="flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-rose-500" />
-                <h3 className="font-bold text-slate-800 text-sm">Recent Alerts</h3>
-              </div>
-              <button
-                onClick={() => onNavigate('alerts')}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-              >
-                All Alerts →
-              </button>
-            </div>
-
-            <div className="space-y-2.5">
-              {(recentAlerts.length > 0 ? recentAlerts : [
-                {
-                  alert_type: "Out of Stock Detected",
-                  description: "Cold Pressed Olive Oil is completely empty on Shelf Tier 3.",
-                  timestamp: "16:22",
-                  severity: "critical"
-                },
-                {
-                  alert_type: "High Queue Alert",
-                  description: "Counter 2 queue exceeded 3 people for > 3 minutes.",
-                  timestamp: "16:15",
-                  severity: "warning"
-                },
-                {
-                  alert_type: "Store Occupancy Surge",
-                  description: "Store occupancy crossed 35 people.",
-                  timestamp: "15:45",
-                  severity: "info"
-                }
-              ]).slice(0, 3).map((alt, idx) => (
-                <div key={idx} className="p-2.5 rounded-lg border border-slate-100 bg-slate-50 text-xs">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-slate-800">{alt.alert_type}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">{alt.timestamp}</span>
-                  </div>
-                  <p className="text-slate-500 text-[11px] line-clamp-1">{alt.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+export default function Dashboard({ onNavigate, selectedCamera = 'cam_02', setSelectedCamera, realtimeAnalytics, alerts = [], alertsAvailable = false }) {
+  const root = useVideoSession(selectedCamera);
+  const analytics = root?.analytics || realtimeAnalytics;
+  const online = root?.backendOnline === true;
+  const measured = online && analytics?.has_frame;
+  const live = liveMetrics(analytics);
+  const status = analytics?.video_status || 'empty';
+  const recentAlerts = online && alertsAvailable ? alerts.slice(0, 4) : [];
+  const viewCamera = id => { setSelectedCamera?.(id); onNavigate('live_view'); };
+  return <div className="rd-dashboard">
+    <div className="rd-page-intro"><div><span className="rd-eyebrow">STORE INTELLIGENCE</span><h1>Store overview</h1></div><button type="button" className="rd-button rd-button-light" onClick={() => onNavigate('live_view')}><Video size={15} />Open Live View<ArrowRight size={15} /></button></div>
+    <section className="rd-metrics" aria-label="Selected camera analytics">
+      <MetricCard title="Live People Count" value={measured ? number(analytics.current_customers) : '--'} description="People detected in latest frame" icon={Users} />
+      <MetricCard title="Unique IDs (Session)" value={measured ? number(analytics.unique_tracks_seen) : '--'} description="Session tracking, not daily footfall" icon={Fingerprint} tone="teal" />
+      <MetricCard title="Active Tracks" value={measured ? number(analytics.active_tracks) : '--'} description="People with assigned tracking IDs" icon={ScanLine} tone="teal" badge="BoT-SORT" />
+      <MetricCard title="Detection FPS" value={measured ? number(Number(live.detectionFps)) : '--'} description="Actual YOLO inference performance" icon={Activity} badge={measured ? 'FPS' : null} />
+      <MetricCard title="Video Status" value={<StatusBadge status={status} initializing={analytics?.initializing} />} description={`Camera ${selectedCamera.slice(-1)} · Local video session`} icon={Video} tone="neutral" status />
+    </section>
+    <section aria-labelledby="cameras-title"><div className="rd-section-heading"><div><h2 id="cameras-title">Camera overview</h2><span>Independent video sessions</span></div><button type="button" className="rd-text-button" onClick={() => onNavigate('live_view')}>View all cameras<ArrowRight size={15} /></button></div><div className="rd-camera-grid">{Object.keys(CAMERA_LABELS).map(id => <CameraOverviewCard key={id} id={id} snapshot={root?.cameraSnapshots[id]} online={online} onView={viewCamera} />)}</div></section>
+    <section className="rd-panel rd-alerts" aria-labelledby="alerts-title"><header className="rd-panel-header"><div className="rd-alert-heading"><Bell size={18} aria-hidden="true" /><h2 id="alerts-title">Recent Alerts</h2></div><button type="button" className="rd-text-button" onClick={() => onNavigate('alerts')}>View all alerts<ChevronRight size={15} /></button></header>{recentAlerts.length ? <div className="rd-alert-list">{recentAlerts.map(alert => <article key={alert.id} className="rd-alert-row"><time>{alert.timestamp || '--'}</time><div><strong>{alert.alert_type}</strong><p>{alert.description}</p></div><span className={`rd-alert-severity rd-severity-${alert.severity}`}>{alert.severity}</span><span>{alert.category}</span></article>)}</div> : <div className="rd-alert-empty"><span className="rd-empty-icon"><Check size={18} /></span><div><strong>No alerts available</strong><p>Events will appear here when provided by the alert system.</p></div></div>}</section>
+    <footer className="rd-dashboard-footer"><span>RetailEye · Visual Retail Intelligence</span><span><span className={online ? 'rd-connected-dot' : 'rd-disconnected-dot'} />{online ? 'Connected to local processing server' : 'Processing server offline'}</span></footer>
+  </div>;
 }

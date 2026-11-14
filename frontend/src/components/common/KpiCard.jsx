@@ -39,28 +39,28 @@ export default function KpiCard({
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all ${
+      className={`bg-white rounded-xl p-5 min-w-0 border border-slate-200/80 shadow-xs hover:shadow-md transition-all ${
         onClick ? 'cursor-pointer hover:border-blue-300' : ''
       }`}
     >
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-start justify-between gap-2 mb-3">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
           {title}
         </span>
         {Icon && (
-          <div className={`w-9 h-9 rounded-lg flex items-center justify-center border ${selectedTheme.iconBg}`}>
+          <div className={`w-9 h-9 shrink-0 rounded-lg flex items-center justify-center border ${selectedTheme.iconBg}`}>
             <Icon className="w-4 h-4 stroke-[2.2]" />
           </div>
         )}
       </div>
 
-      <div className="flex items-baseline gap-2.5 mb-1.5">
-        <span className="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
+      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2 mb-1.5">
+        <span className="min-w-0 max-w-full break-words text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
           {value}
         </span>
         {change && (
           <span
-            className={`inline-flex items-center text-xs font-bold px-2 py-0.5 rounded-full ${
+            className={`inline-flex max-w-full items-center break-words text-xs font-bold px-2 py-0.5 rounded-full ${
               isPositive
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                 : 'bg-rose-50 text-rose-700 border border-rose-200'

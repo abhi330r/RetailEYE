@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Sidebar from './components/layout/Sidebar';
 import Topbar from './components/layout/Topbar';
 
@@ -12,11 +12,9 @@ import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 
 import { RetailEyeAPI } from './services/api';
+import { videoApi } from './services/videoApi';
+import { VideoSessionContext, CAMERA_NAMES, emptyVideoSnapshot } from './services/VideoSessionContext';
 import {
-  INITIAL_CAMERAS,
-  INITIAL_DASHBOARD_DATA,
-  INITIAL_INVENTORY_ITEMS,
-  INITIAL_ALERTS,
   INITIAL_SETTINGS
 } from './services/mockData';
 
@@ -58,61 +56,137 @@ class ErrorBoundary extends React.Component {
 
 export default function App() {
   const [activePage, setActivePage] = useState('dashboard');
-  const [selectedCamera, setSelectedCamera] = useState('cam_01');
+  const [selectedCamera, setSelectedCamera] = useState('cam_02');
 
   // Application Data States
-  const [dashboardData, setDashboardData] = useState(INITIAL_DASHBOARD_DATA);
-  const [cameras, setCameras] = useState(INITIAL_CAMERAS);
+  const [dashboardData, setDashboardData] = useState({ kpis: {} });
+  const [cameras, setCameras] = useState([]);
   const [analyticsData, setAnalyticsData] = useState(null);
   const [inventoryData, setInventoryData] = useState({
     kpis: {
-      total_monitored: INITIAL_INVENTORY_ITEMS.length,
-      low_stock: 3,
-      out_of_stock: 1,
-      shelf_availability: "94.2%"
+      total_monitored: null,
+      low_stock: null,
+      out_of_stock: null,
+      shelf_availability: null
     },
-    items: INITIAL_INVENTORY_ITEMS
+    items: [], available: false
   });
   const [queueData, setQueueData] = useState(null);
-  const [alerts, setAlerts] = useState(INITIAL_ALERTS);
+  const [alerts, setAlerts] = useState([]);
+  const [alertsAvailable, setAlertsAvailable] = useState(false);
   const [reportsData, setReportsData] = useState(null);
   const [settingsData, setSettingsData] = useState(INITIAL_SETTINGS);
 
   // Real-time YOLO & BoT-SORT pipeline analytics
-  const [realtimeAnalytics, setRealtimeAnalytics] = useState({
-    current_customers: 0,
-    active_tracks: 0,
-    unique_tracks_seen: 0,
-    processing_fps: 0.0,
-    video_status: 'processing'
-  });
+  const [cameraSnapshots, setCameraSnapshots] = useState(() => Object.fromEntries(Object.keys(CAMERA_NAMES).map(camera => [camera, emptyVideoSnapshot(camera)])));
+  const realtimeAnalytics = cameraSnapshots[selectedCamera] || emptyVideoSnapshot(selectedCamera);
+  const applyVideoSnapshot = snapshot => {
+    setCameraSnapshots(previous => ({ ...previous, [snapshot.camera_id]: snapshot }));
+  };
 
   const [isLoading, setIsLoading] = useState(false);
+  const requestId = useRef(0);
+  const [lastUpdated, setLastUpdated] = useState(null);
+  const [actionError, setActionError] = useState('');
+  const [backendOnline, setBackendOnline] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [pendingFile, setPendingFile] = useState(null);
+  const [videoBusy, setVideoBusy] = useState(false);
+  const [videoError, setVideoError] = useState('');
+  const [uploadCamera, setUploadCamera] = useState(null);
+  const [errorCamera, setErrorCamera] = useState(null);
+  const videoEpoch = useRef(0);
+  const videoMutation = useRef(false);
+  const uploadRequest = useRef(null);
+
+  useEffect(() => () => uploadRequest.current?.abort(), []);
+
+  const uploadVideo = async (file, cameraId = selectedCamera) => {
+    if (videoMutation.current) return;
+    setVideoError(''); setErrorCamera(cameraId);
+    if (!/\.(mp4|avi|mov)$/i.test(file.name)) { setVideoError('Choose an MP4, AVI or MOV video.'); return; }
+    if (!file.size) { setVideoError('The selected video is empty.'); return; }
+    const limit = realtimeAnalytics.max_upload_bytes || 500 * 1024 * 1024;
+    if (file.size > limit) { setVideoError(`Video exceeds the ${Math.round(limit / 1024 / 1024)} MB limit.`); return; }
+    videoMutation.current = true; videoEpoch.current += 1;
+    setUploading(true); setUploadProgress(0);
+    setPendingFile({ filename: file.name, file_size: file.size });
+    setUploadCamera(cameraId); setSelectedCamera(cameraId);
+    try {
+      const request = videoApi.upload(file, setUploadProgress, cameraId);
+      uploadRequest.current = request;
+      await request.promise;
+      const snapshot = await videoApi.status(cameraId);
+      applyVideoSnapshot(snapshot);
+      setBackendOnline(true);
+      return snapshot;
+    } catch (error) { setVideoError(error.message); }
+    finally { uploadRequest.current = null; videoMutation.current = false; videoEpoch.current += 1; setUploading(false); }
+  };
+
+  const controlVideo = async (action, cameraId = selectedCamera) => {
+    if (videoMutation.current) return;
+    videoMutation.current = true; videoEpoch.current += 1;
+    setVideoBusy(true); setVideoError(''); setErrorCamera(cameraId);
+    try {
+      const current = cameraSnapshots[cameraId] || emptyVideoSnapshot(cameraId);
+      const payload = action === 'start' ? { video_id: current.video_id, camera_id: cameraId } : { session_id: current.session_id, camera_id: cameraId };
+      const snapshot = await videoApi.control(action, payload);
+      applyVideoSnapshot(snapshot); setSelectedCamera(cameraId); setBackendOnline(true);
+      if (action === 'reset') { setPendingFile(null); setUploadProgress(0); }
+      return snapshot;
+    } catch (error) { setVideoError(error.message); }
+    finally { videoMutation.current = false; videoEpoch.current += 1; setVideoBusy(false); }
+  };
+
+  const refreshVideoStatus = async () => {
+    const epoch = videoEpoch.current;
+    const snapshot = await videoApi.statusAll({ signal: AbortSignal.timeout(5000) });
+    if (!snapshot?.cameras) throw new Error('Camera status is unavailable. Check the backend.');
+    if (epoch === videoEpoch.current && !videoMutation.current) {
+      setCameraSnapshots(snapshot.cameras);
+      setBackendOnline(true);
+      setLastUpdated(new Date());
+    }
+    return snapshot;
+  };
 
   // Poll real-time video analytics every 1 second
   useEffect(() => {
     let isMounted = true;
+    let timer;
+    const controller = new AbortController();
     const fetchRealtime = async () => {
       try {
-        const res = await RetailEyeAPI.getCurrentAnalytics();
-        if (isMounted && res) {
-          setRealtimeAnalytics(res);
+        const epoch = videoEpoch.current;
+        const res = await videoApi.statusAll({ signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]) });
+        if (!res?.cameras) throw new Error('Restart the backend to load camera uploads.');
+        if (isMounted && res && epoch === videoEpoch.current && !videoMutation.current) {
+          setCameraSnapshots(res.cameras);
+          setBackendOnline(true);
+          setLastUpdated(new Date());
         }
-      } catch (err) {
-        // Silently handle network errors without crashing
-      }
+      } catch {
+        if (isMounted && !videoMutation.current) {
+          setBackendOnline(false);
+          setCameraSnapshots(previous => Object.fromEntries(Object.entries(previous).map(([camera, snapshot]) => [camera, { ...snapshot, video_status: 'offline', status: 'offline', processing_fps: 0, stream_fps: 0 }])));
+        }
+      } finally { if (isMounted) timer = setTimeout(fetchRealtime, 750); }
     };
 
     fetchRealtime();
-    const interval = setInterval(fetchRealtime, 1000);
+
     return () => {
       isMounted = false;
-      clearInterval(interval);
+      clearTimeout(timer);
+      controller.abort();
     };
   }, []);
 
   // Fetch / Sync data from backend (or fallback smoothly to mock)
-  const fetchAllData = async () => {
+  const fetchAllData = useCallback(async () => {
+    const id = ++requestId.current;
     setIsLoading(true);
     try {
       const [dashRes, camRes, anaRes, invRes, qRes, altRes, repRes, setRes] = await Promise.all([
@@ -126,52 +200,68 @@ export default function App() {
         RetailEyeAPI.getSettings(),
       ]);
 
+      if (id !== requestId.current) return;
       if (dashRes) setDashboardData(dashRes);
       if (camRes) setCameras(camRes);
       if (anaRes) setAnalyticsData(anaRes);
       if (invRes) setInventoryData(invRes);
       if (qRes) setQueueData(qRes);
-      if (altRes && altRes.alerts) setAlerts(altRes.alerts);
+      if (altRes && altRes.alerts) { setAlerts(altRes.alerts); setAlertsAvailable(altRes.available === true); }
       if (repRes) setReportsData(repRes);
       if (setRes) setSettingsData(setRes);
     } catch (err) {
       console.warn("Using offline mock datasets:", err);
     } finally {
-      setIsLoading(false);
+      if (id === requestId.current) setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchAllData();
-  }, []);
+    let active = true;
+    let timer;
+    const sync = async () => {
+      await fetchAllData();
+      if (active) timer = setTimeout(sync, 5000);
+    };
+    sync();
+    return () => { active = false; clearTimeout(timer); requestId.current += 1; };
+  }, [fetchAllData]);
 
   // Alert Resolution handler
   const handleResolveAlert = async (alertId) => {
+    try { await RetailEyeAPI.resolveAlert(alertId); }
+    catch { setActionError("Alert could not be saved. Check the backend connection."); return; }
+    setActionError('');
     setAlerts((prevAlerts) =>
       prevAlerts.map((a) => (a.id === alertId ? { ...a, status: 'resolved' } : a))
     );
-    await RetailEyeAPI.resolveAlert(alertId);
+
   };
 
   // Inventory Acknowledgement handler
   const handleAcknowledgeInventory = async (itemId) => {
+    try { await RetailEyeAPI.acknowledgeInventory(itemId); }
+    catch { setActionError("Acknowledgement could not be saved. Check the backend connection."); return false; }
+    setActionError('');
     setInventoryData((prev) => ({
       ...prev,
       items: prev.items.map((i) => (i.id === itemId ? { ...i, alert_acknowledged: true } : i))
     }));
-    await RetailEyeAPI.acknowledgeInventory(itemId);
+    return true;
   };
 
   // Settings update handler
   const handleSaveSettings = async (newThresholds) => {
+    await RetailEyeAPI.updateSettings(newThresholds);
     setSettingsData((prev) => ({
       ...prev,
+      store: { ...prev.store, name: newThresholds.store_name, branch_id: newThresholds.branch_id, hours: newThresholds.store_hours },
       thresholds: {
         ...prev.thresholds,
         ...newThresholds
       }
     }));
-    await RetailEyeAPI.updateSettings(newThresholds);
+    await fetchAllData();
   };
 
   // Quick navigation helper to switch to a specific camera in Live View
@@ -181,10 +271,17 @@ export default function App() {
   };
 
   const activeAlertsCount = alerts.filter((a) => a.status === 'active').length;
+  const measuredPages = {
+    shopper_analytics: analyticsData?.available === true,
+    inventory: inventoryData?.available === true,
+    queue_analysis: queueData?.available === true,
+    alerts: alertsAvailable,
+    reports: reportsData?.available === true,
+  };
 
   const pageTitles = {
-    dashboard: 'Store Overview & Real-Time Intelligence',
-    live_view: 'CCTV Live View & Object Tracking Wall',
+    dashboard: 'Dashboard',
+    live_view: 'Live View',
     shopper_analytics: 'Shopper Analytics & Foot Traffic Heatmap',
     inventory: 'Visible Shelf Monitoring & Stock Intelligence',
     queue_analysis: 'Checkout Queue & Counter Flow Analysis',
@@ -194,28 +291,42 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900 font-sans">
+    <VideoSessionContext.Provider value={{ cameraSnapshots, selectedCamera, uploading, uploadCamera, uploadProgress, pendingFile, videoBusy: videoBusy || uploading, videoError, errorCamera, uploadVideo, controlVideo, refreshVideoStatus, backendOnline }}>
+    <div className="re-shell flex min-h-screen">
       {/* 1. LEFT SIDEBAR */}
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
-        activeAlertsCount={activeAlertsCount}
+        activeAlertsCount={backendOnline && alertsAvailable ? activeAlertsCount : 0}
+        backendOnline={backendOnline}
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="re-workspace flex flex-col">
         {/* 2. TOP BAR */}
         <Topbar
           pageTitle={pageTitles[activePage] || 'RetailEye'}
-          activeAlertsCount={activeAlertsCount}
-          alerts={alerts}
+          backendOnline={backendOnline}
+          lastUpdated={lastUpdated}
+          isLoading={isLoading}
+          storeName={activePage === 'dashboard' ? 'Main Store — Lucknow' : settingsData?.store?.name}
+          activeAlertsCount={backendOnline && alertsAvailable ? activeAlertsCount : 0}
+          alerts={backendOnline && alertsAvailable ? alerts : []}
           onNavigateToAlerts={() => setActivePage('alerts')}
           onRefreshData={fetchAllData}
         />
 
         {/* 3. PAGE BODY CONTENT */}
-        <main className="flex-1 p-5 md:p-7 overflow-y-auto">
+        <main className="re-main flex-1">
+          {actionError && <p role="alert" className="mb-4 text-sm text-rose-700">{actionError}</p>}
           <ErrorBoundary>
+            {measuredPages[activePage] === false && (
+              <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+                <h2 className="text-base font-bold text-slate-800">{pageTitles[activePage]}</h2>
+                <p className="mt-2 text-sm text-slate-500">No measured data available. Uploaded videos provide person detection, tracking IDs, FPS and video progress in Live View.</p>
+                <button type="button" onClick={() => handleNavigateToCamera('cam_02')} className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white">Open Camera 2</button>
+              </div>
+            )}
             {activePage === 'dashboard' && (
               <Dashboard
                 dashboardData={dashboardData}
@@ -223,6 +334,8 @@ export default function App() {
                 selectedCamera={selectedCamera}
                 setSelectedCamera={setSelectedCamera}
                 realtimeAnalytics={realtimeAnalytics}
+                alerts={alerts}
+                alertsAvailable={alertsAvailable}
               />
             )}
 
@@ -235,13 +348,13 @@ export default function App() {
               />
             )}
 
-            {activePage === 'shopper_analytics' && (
+            {measuredPages.shopper_analytics && activePage === 'shopper_analytics' && (
               <ShopperAnalytics
                 analyticsData={analyticsData}
               />
             )}
 
-            {activePage === 'inventory' && (
+            {measuredPages.inventory && activePage === 'inventory' && (
               <Inventory
                 inventoryData={inventoryData}
                 onAcknowledgeAlert={handleAcknowledgeInventory}
@@ -249,13 +362,13 @@ export default function App() {
               />
             )}
 
-            {activePage === 'queue_analysis' && (
+            {measuredPages.queue_analysis && activePage === 'queue_analysis' && (
               <QueueAnalysis
                 queueData={queueData}
               />
             )}
 
-            {activePage === 'alerts' && (
+            {measuredPages.alerts && activePage === 'alerts' && (
               <Alerts
                 alerts={alerts}
                 onResolveAlert={handleResolveAlert}
@@ -263,7 +376,7 @@ export default function App() {
               />
             )}
 
-            {activePage === 'reports' && (
+            {measuredPages.reports && activePage === 'reports' && (
               <Reports
                 reportsData={reportsData}
               />
@@ -273,11 +386,14 @@ export default function App() {
               <Settings
                 settingsData={settingsData}
                 onSaveSettings={handleSaveSettings}
+                realtimeAnalytics={realtimeAnalytics}
+                cameraSnapshots={cameraSnapshots}
               />
             )}
           </ErrorBoundary>
         </main>
       </div>
     </div>
+    </VideoSessionContext.Provider>
   );
 }

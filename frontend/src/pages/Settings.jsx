@@ -14,7 +14,7 @@ import {
   Server
 } from 'lucide-react';
 
-export default function Settings({ settingsData, onSaveSettings }) {
+export default function Settings({ settingsData, onSaveSettings, realtimeAnalytics, cameraSnapshots = {} }) {
   const [storeName, setStoreName] = useState(settingsData?.store?.name || "Main Store - Downtown Supercenter");
   const [branchId, setBranchId] = useState(settingsData?.store?.branch_id || "RE-001-DT");
   const [storeHours, setStoreHours] = useState(settingsData?.store?.hours || "08:00 AM - 10:00 PM");
@@ -26,10 +26,15 @@ export default function Settings({ settingsData, onSaveSettings }) {
 
   const [savedToast, setSavedToast] = useState(false);
 
-  const handleSave = (e) => {
+  const [saveError, setSaveError] = useState('');
+  const handleSave = async (e) => {
     e.preventDefault();
+    setSavedToast(false);
+    setSaveError('');
+    try {
     if (onSaveSettings) {
-      onSaveSettings({
+      await onSaveSettings({
+        store_name: storeName, branch_id: branchId, store_hours: storeHours,
         max_queue_threshold: queueThreshold,
         max_wait_time_mins: waitTimeThreshold,
         low_stock_percentage: lowStockPercent,
@@ -38,13 +43,13 @@ export default function Settings({ settingsData, onSaveSettings }) {
     }
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 3000);
+    } catch { setSaveError("Settings could not be saved. Check the backend connection and retry."); }
   };
 
-  const cameras = [
-    { id: 'cam_01', name: 'Camera 1 — Entrance', zone: 'Entrance Gate', rtsp: 'rtsp://edge-local:8554/cam1_entrance', fps: 30, res: '1080p', active: true },
-    { id: 'cam_02', name: 'Camera 2 — Aisle', zone: 'Aisle 1 (Groceries)', rtsp: 'rtsp://edge-local:8554/cam2_aisle1', fps: 30, res: '1080p', active: true },
-    { id: 'cam_03', name: 'Camera 3 — Checkout', zone: 'Checkout Counters', rtsp: 'rtsp://edge-local:8554/cam3_checkout', fps: 30, res: '1080p', active: true },
-  ];
+  const cameras = ['cam_01', 'cam_02', 'cam_03'].map((id, index) => {
+    const snapshot = cameraSnapshots[id] || {};
+    return { id, name: `Camera ${index + 1} — ${['Store', 'Aisle', 'Checkout'][index]}`, zone: snapshot.video?.filename || 'No video selected', rtsp: 'Local upload', fps: snapshot.stream_fps || 0, res: snapshot.video ? `${snapshot.video.width}×${snapshot.video.height}` : '—', active: ['processing','paused'].includes(snapshot.video_status) };
+  });
 
   return (
     <div className="space-y-6 max-w-5xl">
@@ -65,6 +70,7 @@ export default function Settings({ settingsData, onSaveSettings }) {
         )}
       </div>
 
+      {saveError && <p role="alert" className="text-sm text-rose-700">{saveError}</p>}
       <form onSubmit={handleSave} className="space-y-6">
         {/* 1. Store Information */}
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
@@ -200,7 +206,7 @@ export default function Settings({ settingsData, onSaveSettings }) {
               <h3 className="font-bold text-slate-800 text-sm">Connected Camera Configuration</h3>
             </div>
             <span className="text-xs font-mono text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              3 Connected
+              {cameras.filter(camera => camera.active).length} Connected
             </span>
           </div>
 
@@ -217,7 +223,7 @@ export default function Settings({ settingsData, onSaveSettings }) {
                     {c.res} @ {c.fps} FPS
                   </span>
                   <span className="px-2 py-1 rounded bg-emerald-100 text-emerald-800 font-bold uppercase text-[10px]">
-                    Active
+                    {c.active ? 'Active' : 'Offline'}
                   </span>
                 </div>
               </div>
@@ -235,19 +241,19 @@ export default function Settings({ settingsData, onSaveSettings }) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-[10px] text-slate-400 block font-sans">Processing Unit</span>
-              <span className="font-bold text-slate-800">Local CPU / NPU</span>
+              <span className="font-bold text-slate-800">{realtimeAnalytics?.engine || 'CPU'}</span>
             </div>
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-[10px] text-slate-400 block font-sans">AI Detection Model</span>
-              <span className="font-bold text-blue-600">YOLOv8n (FP16)</span>
+              <span className="font-bold text-blue-600">YOLO11n</span>
             </div>
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-[10px] text-slate-400 block font-sans">Tracking Method</span>
-              <span className="font-bold text-emerald-600">ByteTrack</span>
+              <span className="font-bold text-emerald-600">BoT-SORT</span>
             </div>
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-[10px] text-slate-400 block font-sans">Inference Latency</span>
-              <span className="font-bold text-purple-600">16.2 ms (29.4 FPS)</span>
+              <span className="font-bold text-purple-600">{realtimeAnalytics?.detection_latency_ms ?? 0} ms</span>
             </div>
           </div>
         </div>

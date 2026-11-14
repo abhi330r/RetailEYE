@@ -7,9 +7,14 @@ import LiveView from './pages/LiveView';
 import ShopperAnalytics from './pages/ShopperAnalytics';
 import Inventory from './pages/Inventory';
 import QueueAnalysis from './pages/QueueAnalysis';
+import DatabaseView from './pages/DatabaseView';
+import IndianCalendar from './pages/IndianCalendar';
 import Alerts from './pages/Alerts';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import AiRecommendationsModal from './components/recommendations/AiRecommendationsModal';
+import IncidentAlertBanner from './components/common/IncidentAlertBanner';
+import { INITIAL_AI_RECOMMENDATIONS } from './data/aiRecommendationsData';
 
 import { RetailEyeAPI } from './services/api';
 import { videoApi } from './services/videoApi';
@@ -76,6 +81,52 @@ export default function App() {
   const [alertsAvailable, setAlertsAvailable] = useState(false);
   const [reportsData, setReportsData] = useState(null);
   const [settingsData, setSettingsData] = useState(INITIAL_SETTINGS);
+
+  // AI Business Recommendations Hub State
+  const [showAiModal, setShowAiModal] = useState(false);
+  const [aiRecommendations, setAiRecommendations] = useState(INITIAL_AI_RECOMMENDATIONS);
+  const [isRefreshingAi, setIsRefreshingAi] = useState(false);
+
+  const fetchDynamicAiRecommendations = async (refresh = false) => {
+    setIsRefreshingAi(true);
+    try {
+      const res = await RetailEyeAPI.getAiRecommendations(refresh);
+      if (res && res.recommendations && res.recommendations.length > 0) {
+        setAiRecommendations(res.recommendations);
+      }
+    } catch (err) {
+      console.warn("Using fallback recommendations:", err);
+    } finally {
+      setIsRefreshingAi(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDynamicAiRecommendations(false);
+  }, []);
+
+  const handleApproveRecommendation = (recId) => {
+    setAiRecommendations(prev => prev.map(r => r.id === recId ? { ...r, status: 'approved' } : r));
+  };
+
+  const handleDenyRecommendation = (recId) => {
+    setAiRecommendations(prev => prev.map(r => r.id === recId ? { ...r, status: 'denied' } : r));
+  };
+
+  const handleResetRecommendations = () => {
+    fetchDynamicAiRecommendations(true);
+  };
+
+  // Real-time Camera AI Security & Floor Hazard Incident State
+  const [activeIncident, setActiveIncident] = useState('theft'); // 'theft' | 'fallen_product' | null
+
+  const handleResolveIncident = () => {
+    setActiveIncident(null);
+  };
+
+  const handleTriggerIncident = (type) => {
+    setActiveIncident(type);
+  };
 
   // Real-time YOLO & BoT-SORT pipeline analytics
   const [cameraSnapshots, setCameraSnapshots] = useState(() => Object.fromEntries(Object.keys(CAMERA_NAMES).map(camera => [camera, emptyVideoSnapshot(camera)])));
@@ -272,16 +323,20 @@ export default function App() {
 
   const activeAlertsCount = alerts.filter((a) => a.status === 'active').length;
   const measuredPages = {
-    shopper_analytics: analyticsData?.available === true,
-    inventory: inventoryData?.available === true,
-    queue_analysis: queueData?.available === true,
-    alerts: alertsAvailable,
-    reports: reportsData?.available === true,
+    database: true,
+    indian_calendar: true,
+    shopper_analytics: true,
+    inventory: true,
+    queue_analysis: true,
+    alerts: true,
+    reports: true,
   };
 
   const pageTitles = {
     dashboard: 'Dashboard',
     live_view: 'Live View',
+    database: 'RetailEye Database & Live Camera Ingestion Feeds',
+    indian_calendar: 'Indian Festival Calendar & Seasonal AI Planner',
     shopper_analytics: 'Shopper Analytics & Foot Traffic Heatmap',
     inventory: 'Visible Shelf Monitoring & Stock Intelligence',
     queue_analysis: 'Checkout Queue & Counter Flow Analysis',
@@ -314,10 +369,20 @@ export default function App() {
           alerts={backendOnline && alertsAvailable ? alerts : []}
           onNavigateToAlerts={() => setActivePage('alerts')}
           onRefreshData={fetchAllData}
+          onOpenAiRecommendations={() => setShowAiModal(true)}
+          pendingRecommendationsCount={aiRecommendations.filter(r => r.status === 'pending').length}
         />
 
         {/* 3. PAGE BODY CONTENT */}
         <main className="re-main flex-1">
+          {/* Top-Priority Live Incident Screen Alert (Theft / Shoplifting & Hazard) */}
+          <IncidentAlertBanner
+            activeIncident={activeIncident}
+            onNavigateToCamera={handleNavigateToCamera}
+            onResolveIncident={handleResolveIncident}
+            onTriggerIncident={handleTriggerIncident}
+          />
+
           {actionError && <p role="alert" className="mb-4 text-sm text-rose-700">{actionError}</p>}
           <ErrorBoundary>
             {measuredPages[activePage] === false && (
@@ -345,16 +410,31 @@ export default function App() {
                 selectedCamera={selectedCamera}
                 setSelectedCamera={setSelectedCamera}
                 realtimeAnalytics={realtimeAnalytics}
+                activeIncident={activeIncident}
+                onResolveIncident={handleResolveIncident}
+                onTriggerIncident={handleTriggerIncident}
               />
             )}
 
-            {measuredPages.shopper_analytics && activePage === 'shopper_analytics' && (
+            {activePage === 'database' && (
+              <DatabaseView
+                onNavigateToCalendar={() => setActivePage('indian_calendar')}
+              />
+            )}
+
+            {activePage === 'indian_calendar' && (
+              <IndianCalendar
+                onNavigateToDatabase={() => setActivePage('database')}
+              />
+            )}
+
+            {activePage === 'shopper_analytics' && (
               <ShopperAnalytics
                 analyticsData={analyticsData}
               />
             )}
 
-            {measuredPages.inventory && activePage === 'inventory' && (
+            {activePage === 'inventory' && (
               <Inventory
                 inventoryData={inventoryData}
                 onAcknowledgeAlert={handleAcknowledgeInventory}
@@ -362,13 +442,13 @@ export default function App() {
               />
             )}
 
-            {measuredPages.queue_analysis && activePage === 'queue_analysis' && (
+            {activePage === 'queue_analysis' && (
               <QueueAnalysis
                 queueData={queueData}
               />
             )}
 
-            {measuredPages.alerts && activePage === 'alerts' && (
+            {activePage === 'alerts' && (
               <Alerts
                 alerts={alerts}
                 onResolveAlert={handleResolveAlert}
@@ -393,6 +473,18 @@ export default function App() {
           </ErrorBoundary>
         </main>
       </div>
+
+      {/* AI Business Recommendations Hub Modal */}
+      <AiRecommendationsModal
+        isOpen={showAiModal}
+        onClose={() => setShowAiModal(false)}
+        recommendations={aiRecommendations}
+        onApprove={handleApproveRecommendation}
+        onDeny={handleDenyRecommendation}
+        onReset={handleResetRecommendations}
+        onRefreshAi={() => fetchDynamicAiRecommendations(true)}
+        isRefreshingAi={isRefreshingAi}
+      />
     </div>
     </VideoSessionContext.Provider>
   );

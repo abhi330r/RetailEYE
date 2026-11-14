@@ -252,6 +252,32 @@ export const INITIAL_INVENTORY_ITEMS = [
 
 export const INITIAL_ALERTS = [
   {
+    id: "alt_theft_01",
+    category: "security",
+    alert_type: "CRITICAL: Shoplifting / Product Concealment in Jacket",
+    description: "Camera 2 AI Vision flagged Track #12 (Male, Black Jacket, Grey Inner, Dark Jeans) concealing shelf items into a bag inside his jacket. Immediate security dispatch advised.",
+    location: "Aisle 1 — Camera 2 (Shelf B-2)",
+    timestamp: "Just now",
+    elapsed: "Active Security Incident",
+    severity: "critical",
+    status: "active",
+    camera_id: "cam_02",
+    is_theft: true
+  },
+  {
+    id: "alt_hazard_02",
+    category: "hazard",
+    alert_type: "FLOOR HAZARD: Product Fallen on Walkway",
+    description: "Camera 2 detected a jar/product fallen off Shelf A-1 onto the customer aisle walkway. Risk of breakage and tripping hazard.",
+    location: "Aisle 1 — Walkway near Shelf A-1 (Camera 2)",
+    timestamp: "2 mins ago",
+    elapsed: "Active Hazard",
+    severity: "warning",
+    status: "active",
+    camera_id: "cam_02",
+    is_fallen_product: true
+  },
+  {
     id: "alt_01",
     category: "inventory",
     alert_type: "Out of Stock Detected",

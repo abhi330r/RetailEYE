@@ -17,7 +17,7 @@ export default function VideoUploadControls({ compact = false, onChoose, cameraI
   const pick = () => { onChoose?.(); input.current?.click(); };
   const uploadButton = <>
     <input ref={input} type="file" accept=".mp4,.avi,.mov,video/mp4,video/x-msvideo,video/quicktime" className="hidden" aria-label="Choose CCTV video" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) uploadVideo(file); }} />
-    <button type="button" onClick={pick} disabled={busy || active || !backendOnline} className={`${button} bg-blue-600 text-white border-blue-600 hover:bg-blue-700`}><Upload size={14} />Upload Video</button>
+    <button type="button" onClick={pick} disabled={busy || !backendOnline} className={`${button} bg-blue-600 text-white border-blue-600 hover:bg-blue-700`}><Upload size={14} />Upload Video</button>
   </>;
   if (compact) return <div className="mt-3 flex flex-wrap items-center gap-2" onClick={e => e.stopPropagation()}>{uploadButton}</div>;
   return <section className={`mt-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-800 ${embedded ? 'rd-session-controls' : ''}`} aria-label="Video processing controls">

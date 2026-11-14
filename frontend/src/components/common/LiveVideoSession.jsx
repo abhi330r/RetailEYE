@@ -20,7 +20,7 @@ export default function LiveVideoSession({ cameraId, inputRef }) {
   const status = analytics.video_status;
   const active = ['processing', 'paused'].includes(status);
   const busy = uploading || videoBusy || !!working;
-  const canUpload = backendOnline && !busy && !active;
+  const canUpload = backendOnline && !busy;
   const selected = !!analytics.video_id;
   const info = uploading ? pendingFile : analytics.video;
   const rawProgress = Number.isFinite(analytics.progress_percent) ? analytics.progress_percent : analytics.total_frames > 0 ? analytics.frame_number / analytics.total_frames * 100 : null;
@@ -35,7 +35,7 @@ export default function LiveVideoSession({ cameraId, inputRef }) {
 
   const upload = async files => {
     setNotice(''); setLocalError('');
-    if (!canUpload || inFlight.current) { setLocalError(active ? 'Stop this camera before replacing its video.' : 'Wait for the current operation and check the backend connection.'); return; }
+    if (!canUpload || inFlight.current) { setLocalError('Wait for the current operation and check the backend connection.'); return; }
     if (files.length !== 1) { setLocalError('Choose one video for this camera.'); return; }
     const file = files[0];
     if (!/\.(mp4|avi|mov)$/i.test(file.name)) { setLocalError('Choose an MP4, AVI or MOV video.'); return; }
@@ -44,7 +44,7 @@ export default function LiveVideoSession({ cameraId, inputRef }) {
     inFlight.current = true; setWorking('upload');
     try {
       const result = await uploadVideo(file);
-      if (result) setNotice('Video uploaded and validated. Ready to start processing.');
+      if (result) setNotice('Video uploaded and active. Running AI tracking.');
     } finally { inFlight.current = false; setWorking(''); }
   };
 
@@ -71,7 +71,7 @@ export default function LiveVideoSession({ cameraId, inputRef }) {
       <section aria-labelledby={`${id}-source`}><h3 id={`${id}-source`}>Video Source</h3>
         <input ref={inputRef} id={`${id}-file`} type="file" accept=".mp4,.avi,.mov,video/mp4,video/x-msvideo,video/quicktime" className="sr-only" aria-label={`Choose video for ${MONITOR_CAMERAS[cameraId]}`} disabled={!canUpload} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; if (files.length) void upload(files); }} />
         <div className={`lm-dropzone ${dragging ? 'is-dragging' : ''} ${!canUpload ? 'is-disabled' : ''}`} onDragEnter={event => { event.preventDefault(); dropDepth.current += 1; if (canUpload) setDragging(true); }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = canUpload ? 'copy' : 'none'; }} onDragLeave={event => { event.preventDefault(); dropDepth.current = Math.max(0, dropDepth.current - 1); if (!dropDepth.current) setDragging(false); }} onDrop={event => { event.preventDefault(); dropDepth.current = 0; setDragging(false); if (event.dataTransfer.files.length) void upload(Array.from(event.dataTransfer.files)); }}>
-          <UploadCloud size={21} aria-hidden="true" /><strong>{uploading ? 'Uploading video…' : active ? 'Video source locked while active' : 'Drop a CCTV video here'}</strong><span>{active ? 'Stop processing to replace the source' : 'or choose a file from your computer'}</span><button type="button" className="lm-button lm-primary" disabled={!canUpload} onClick={() => inputRef.current?.click()}><UploadCloud size={13} />{uploading ? 'Uploading…' : 'Upload Video'}</button><small>MP4, AVI, MOV · Up to {Math.round((analytics.max_upload_bytes || 500 * 1048576) / 1048576)} MB</small>
+          <UploadCloud size={21} aria-hidden="true" /><strong>{uploading ? 'Uploading video…' : 'Drop a custom video here'}</strong><span>{'or choose a file to test another video'}</span><button type="button" className="lm-button lm-primary" disabled={!canUpload} onClick={() => inputRef.current?.click()}><UploadCloud size={13} />{uploading ? 'Uploading…' : 'Upload Video'}</button><small>MP4, AVI, MOV · Up to {Math.round((analytics.max_upload_bytes || 500 * 1048576) / 1048576)} MB</small>
         </div>
         {uploading && <div className="lm-upload-progress" role="status"><span>{uploadProgress === 100 ? 'Validating video…' : `Uploading ${uploadProgress === null ? '' : `${uploadProgress}%`}`}</span><progress aria-label="Video upload progress" max="100" value={uploadProgress ?? undefined} /></div>}
         {info ? <div className="lm-source-file"><FileVideo size={17} /><div><strong title={info.filename}>{info.filename}</strong><span>{formatBytes(info.file_size)}{analytics.video && !uploading ? ` · ${formatTime(analytics.video.duration_seconds)} · ${analytics.video.width} × ${analytics.video.height}` : ''}</span></div></div> : <p className="lm-source-empty">No video assigned to this camera.</p>}

@@ -33,6 +33,32 @@ class VideoSessionService:
         self.max_bytes = max_bytes if max_bytes is not None else int(os.getenv("RETAILEYE_MAX_UPLOAD_MB", "500")) * 1024 * 1024
         self.lock = threading.RLock()
         self.records = {}
+        self.default_video_path = None
+        self.default_record = None
+
+    def load_default(self, video_path: Path, auto_start: bool = True):
+        with self.lock:
+            if not video_path.is_file():
+                return False
+            if self._active():
+                self.processor.stop()
+            details = inspect_video(video_path)
+            video_id = f"default_{self.processor.camera_id}"
+            record = dict(
+                video_id=video_id,
+                camera_id=self.processor.camera_id,
+                filename=f"Default — {video_path.name}",
+                file_size=video_path.stat().st_size,
+                is_default=True,
+                **details
+            )
+            self.default_video_path = video_path
+            self.default_record = record
+            self.processor.select_video(video_path, record)
+            self.records = {video_id: (video_path, record)}
+            if auto_start:
+                self.processor.start()
+            return True
 
     def cleanup_expired(self):
         """Clean only our abandoned upload files, never a current selection."""
@@ -60,8 +86,7 @@ class VideoSessionService:
             raise HTTPException(415, "Choose an MP4, AVI or MOV video.")
         with self.lock:
             if self._active():
-                await file.close()
-                raise HTTPException(409, "Stop processing before uploading another video.")
+                self.processor.stop()
         self.directory.mkdir(parents=True, exist_ok=True)
         video_id = uuid.uuid4().hex
         target = self.directory / f"{video_id}{extension}"
@@ -92,14 +117,15 @@ class VideoSessionService:
             record = dict(video_id=video_id, camera_id=self.processor.camera_id, filename=filename, file_size=size, **details)
             with self.lock:
                 if self._active():
-                    raise HTTPException(409, "A processing session started during upload. Stop it and retry.")
-                old_paths = [entry[0] for entry in self.records.values()]
+                    self.processor.stop()
+                old_paths = [entry[0] for entry in self.records.values() if self.default_video_path is None or entry[0] != self.default_video_path]
                 self.processor.select_video(target, record)
                 self.records = {video_id: (target, record)}
                 accepted = True
                 for old_path in old_paths:
                     old_path.unlink(missing_ok=True)
-            return {**record, "status": "ready", "upload_status": "ready", "max_upload_bytes": self.max_bytes}
+                self.processor.start()
+            return {**record, "status": "processing", "upload_status": "ready", "max_upload_bytes": self.max_bytes}
         finally:
             await file.close()
             if owns_temporary:
@@ -129,6 +155,9 @@ class VideoSessionService:
                 raise HTTPException(409, str(exc)) from exc
             if action == "reset":
                 for path, _ in self.records.values():
-                    path.unlink(missing_ok=True)
+                    if self.default_video_path is None or path != self.default_video_path:
+                        path.unlink(missing_ok=True)
                 self.records.clear()
+                if self.default_video_path and self.default_video_path.is_file():
+                    self.load_default(self.default_video_path, auto_start=True)
             return self.processor.get_current_analytics()

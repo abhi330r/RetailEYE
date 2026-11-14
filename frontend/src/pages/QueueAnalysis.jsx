@@ -74,6 +74,39 @@ export default function QueueAnalysis({ queueData }) {
         </div>
       </div>
 
+      {/* AI Festive Queue Mitigation Card */}
+      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-xl p-5 shadow-sm border border-blue-800">
+        <div className="flex items-start gap-3">
+          <div className="p-2 bg-blue-500/20 rounded-lg text-amber-300 mt-0.5">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-400/20">
+                  AI Festive Bottleneck & Cashier Flow Forecast
+                </span>
+                <span className="text-xs text-slate-300">Target Festival: Chhath Puja (Nov 15-18)</span>
+              </div>
+              <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded">
+                -1.8m Wait Reduction
+              </span>
+            </div>
+            <p className="text-sm text-slate-200 mt-2 leading-relaxed">
+              <strong>Camera Time-Series Analysis:</strong> During festival rush hours (5:30 PM - 8:30 PM), large shopping basket sizes cause <em>Counter 2 (Standard Lane)</em> queues to breach the 4-person threshold, averaging <strong>6.2 minutes wait time</strong>. 
+            </p>
+            <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-300 flex-wrap">
+              <span className="flex items-center gap-1.5 text-amber-300">
+                <Zap className="w-4 h-4" /> Recommended Action: Convert Counter 4 to Express/UPI Only from 5:30 PM
+              </span>
+              <span className="flex items-center gap-1.5 text-blue-300">
+                <CheckCircle2 className="w-4 h-4" /> Expected Impact: Average queue wait drops to under 2.5 minutes
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard

@@ -1,0 +1,737 @@
+record_id,date,time,festival,month,weather,camera_id,counter_name,people_in_queue,avg_wait_time_mins,service_rate_per_hr,cashier_status,bottleneck_alert
+QM-3001,2026-09-14,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),2,2.2,37,Active,Normal Flow
+QM-3002,2026-09-14,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.6,33,Busy,Moderate Queue
+QM-3003,2026-09-14,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,6.3,32,Active,Normal Flow
+QM-3004,2026-09-14,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,27,Busy,Moderate Queue
+QM-3005,2026-09-14,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.0,39,Busy,Moderate Queue
+QM-3006,2026-09-14,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.1,26,Active,Normal Flow
+QM-3007,2026-09-14,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),7,20.2,33,Busy,Threshold Breached (>4)
+QM-3008,2026-09-14,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),7,17.6,34,Busy,Threshold Breached (>4)
+QM-3009,2026-09-14,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,4.9,32,Busy,Moderate Queue
+QM-3010,2026-09-14,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),7,14.9,35,Busy,Threshold Breached (>4)
+QM-3011,2026-09-14,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.1,34,Busy,Threshold Breached (>4)
+QM-3012,2026-09-14,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.3,24,Busy,Moderate Queue
+QM-3013,2026-09-15,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),1,1.2,37,Active,Normal Flow
+QM-3014,2026-09-15,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.4,36,Busy,Moderate Queue
+QM-3015,2026-09-15,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,5.7,31,Active,Normal Flow
+QM-3016,2026-09-15,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,29,Busy,Moderate Queue
+QM-3017,2026-09-15,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.5,37,Busy,Threshold Breached (>4)
+QM-3018,2026-09-15,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.0,27,Active,Normal Flow
+QM-3019,2026-09-15,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,40,Busy,Threshold Breached (>4)
+QM-3020,2026-09-15,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,4.9,24,Active,Normal Flow
+QM-3021,2026-09-15,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.0,33,Busy,Moderate Queue
+QM-3022,2026-09-15,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.0,29,Active,Normal Flow
+QM-3023,2026-09-15,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,11.5,24,Busy,Moderate Queue
+QM-3024,2026-09-15,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,26,Busy,Threshold Breached (>4)
+QM-3025,2026-09-16,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.0,24,Busy,Moderate Queue
+QM-3026,2026-09-16,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),1,2.0,36,Active,Normal Flow
+QM-3027,2026-09-16,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,24,Busy,Threshold Breached (>4)
+QM-3028,2026-09-16,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.5,31,Active,Normal Flow
+QM-3029,2026-09-16,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.6,31,Busy,Threshold Breached (>4)
+QM-3030,2026-09-16,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),9,19.4,35,Busy,Threshold Breached (>4)
+QM-3031,2026-09-16,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.6,40,Busy,Threshold Breached (>4)
+QM-3032,2026-09-16,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,9.7,35,Busy,Moderate Queue
+QM-3033,2026-09-16,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),2,2.3,32,Active,Normal Flow
+QM-3034,2026-09-16,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),9,19.3,30,Busy,Threshold Breached (>4)
+QM-3035,2026-09-16,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,5.9,34,Active,Normal Flow
+QM-3036,2026-09-16,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.4,35,Busy,Threshold Breached (>4)
+QM-3037,2026-09-17,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),5,6.3,34,Busy,Threshold Breached (>4)
+QM-3038,2026-09-17,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),1,2.0,25,Active,Normal Flow
+QM-3039,2026-09-17,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,5.9,29,Active,Normal Flow
+QM-3040,2026-09-17,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),1,2.3,40,Active,Normal Flow
+QM-3041,2026-09-17,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.1,31,Busy,Moderate Queue
+QM-3042,2026-09-17,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.6,29,Active,Normal Flow
+QM-3043,2026-09-17,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,11.8,38,Busy,Moderate Queue
+QM-3044,2026-09-17,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,34,Busy,Moderate Queue
+QM-3045,2026-09-17,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),2,2.5,30,Active,Normal Flow
+QM-3046,2026-09-17,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.5,39,Busy,Moderate Queue
+QM-3047,2026-09-17,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),7,20.8,35,Busy,Threshold Breached (>4)
+QM-3048,2026-09-17,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,36,Busy,Moderate Queue
+QM-3049,2026-09-18,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),5,6.3,25,Busy,Threshold Breached (>4)
+QM-3050,2026-09-18,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),1,2.1,36,Active,Normal Flow
+QM-3051,2026-09-18,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,37,Busy,Moderate Queue
+QM-3052,2026-09-18,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,33,Busy,Moderate Queue
+QM-3053,2026-09-18,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.8,31,Busy,Threshold Breached (>4)
+QM-3054,2026-09-18,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.5,27,Busy,Moderate Queue
+QM-3055,2026-09-18,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,30,Active,Normal Flow
+QM-3056,2026-09-18,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,26,Busy,Moderate Queue
+QM-3057,2026-09-18,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,10.6,33,Busy,Threshold Breached (>4)
+QM-3058,2026-09-18,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),7,14.7,31,Busy,Threshold Breached (>4)
+QM-3059,2026-09-18,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.2,36,Busy,Threshold Breached (>4)
+QM-3060,2026-09-18,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.2,39,Busy,Threshold Breached (>4)
+QM-3061,2026-09-19,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,4.6,30,Busy,Moderate Queue
+QM-3062,2026-09-19,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),1,2.2,31,Active,Normal Flow
+QM-3063,2026-09-19,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,35,Busy,Threshold Breached (>4)
+QM-3064,2026-09-19,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,4.8,35,Active,Normal Flow
+QM-3065,2026-09-19,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,11.2,26,Busy,Threshold Breached (>4)
+QM-3066,2026-09-19,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),7,14.8,32,Busy,Threshold Breached (>4)
+QM-3067,2026-09-19,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,39,Active,Normal Flow
+QM-3068,2026-09-19,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.6,26,Busy,Threshold Breached (>4)
+QM-3069,2026-09-19,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,10.7,36,Busy,Threshold Breached (>4)
+QM-3070,2026-09-19,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),7,15.0,25,Busy,Threshold Breached (>4)
+QM-3071,2026-09-19,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,27,Busy,Moderate Queue
+QM-3072,2026-09-19,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.4,32,Busy,Threshold Breached (>4)
+QM-3073,2026-09-20,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),2,2.8,37,Active,Normal Flow
+QM-3074,2026-09-20,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),1,2.3,35,Active,Normal Flow
+QM-3075,2026-09-20,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),5,14.5,25,Busy,Threshold Breached (>4)
+QM-3076,2026-09-20,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.2,26,Active,Normal Flow
+QM-3077,2026-09-20,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.1,24,Busy,Moderate Queue
+QM-3078,2026-09-20,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.7,26,Busy,Moderate Queue
+QM-3079,2026-09-20,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,38,Active,Normal Flow
+QM-3080,2026-09-20,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),7,17.4,34,Busy,Threshold Breached (>4)
+QM-3081,2026-09-20,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,4.7,37,Busy,Moderate Queue
+QM-3082,2026-09-20,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),9,19.4,33,Busy,Threshold Breached (>4)
+QM-3083,2026-09-20,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,26,Busy,Threshold Breached (>4)
+QM-3084,2026-09-20,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,9.7,31,Busy,Moderate Queue
+QM-3085,2026-09-21,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),1,1.2,24,Active,Normal Flow
+QM-3086,2026-09-21,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.3,39,Busy,Moderate Queue
+QM-3087,2026-09-21,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),5,14.4,28,Busy,Threshold Breached (>4)
+QM-3088,2026-09-21,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),5,12.6,25,Busy,Threshold Breached (>4)
+QM-3089,2026-09-21,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,4.8,30,Busy,Moderate Queue
+QM-3090,2026-09-21,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),7,15.0,36,Busy,Threshold Breached (>4)
+QM-3091,2026-09-21,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,24,Busy,Threshold Breached (>4)
+QM-3092,2026-09-21,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,40,Busy,Threshold Breached (>4)
+QM-3093,2026-09-21,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.7,35,Busy,Threshold Breached (>4)
+QM-3094,2026-09-21,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),9,18.7,27,Busy,Threshold Breached (>4)
+QM-3095,2026-09-21,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),7,20.4,34,Busy,Threshold Breached (>4)
+QM-3096,2026-09-21,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,31,Active,Normal Flow
+QM-3097,2026-09-22,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),1,1.0,40,Active,Normal Flow
+QM-3098,2026-09-22,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.0,36,Active,Normal Flow
+QM-3099,2026-09-22,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),1,3.3,40,Active,Normal Flow
+QM-3100,2026-09-22,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,35,Active,Normal Flow
+QM-3101,2026-09-22,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,11.2,34,Busy,Threshold Breached (>4)
+QM-3102,2026-09-22,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.7,38,Active,Normal Flow
+QM-3103,2026-09-22,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,32,Busy,Threshold Breached (>4)
+QM-3104,2026-09-22,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.0,33,Active,Normal Flow
+QM-3105,2026-09-22,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,11.2,28,Busy,Threshold Breached (>4)
+QM-3106,2026-09-22,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.0,34,Active,Normal Flow
+QM-3107,2026-09-22,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.2,28,Busy,Threshold Breached (>4)
+QM-3108,2026-09-22,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),7,17.4,33,Busy,Threshold Breached (>4)
+QM-3109,2026-09-23,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),1,1.1,30,Active,Normal Flow
+QM-3110,2026-09-23,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,3.9,34,Active,Normal Flow
+QM-3111,2026-09-23,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,39,Busy,Threshold Breached (>4)
+QM-3112,2026-09-23,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),4,10.5,39,Busy,Moderate Queue
+QM-3113,2026-09-23,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),2,2.2,39,Active,Normal Flow
+QM-3114,2026-09-23,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),4,8.7,26,Busy,Moderate Queue
+QM-3115,2026-09-23,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,39,Busy,Moderate Queue
+QM-3116,2026-09-23,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.3,31,Busy,Threshold Breached (>4)
+QM-3117,2026-09-23,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.5,26,Busy,Threshold Breached (>4)
+QM-3118,2026-09-23,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.4,27,Active,Normal Flow
+QM-3119,2026-09-23,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.0,35,Busy,Threshold Breached (>4)
+QM-3120,2026-09-23,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,34,Active,Normal Flow
+QM-3121,2026-09-24,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),4,5.3,31,Busy,Moderate Queue
+QM-3122,2026-09-24,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),5,10.2,25,Busy,Threshold Breached (>4)
+QM-3123,2026-09-24,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),4,11.4,28,Busy,Moderate Queue
+QM-3124,2026-09-24,12:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.0,36,Active,Normal Flow
+QM-3125,2026-09-24,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),9,10.7,30,Busy,Threshold Breached (>4)
+QM-3126,2026-09-24,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),2,4.2,32,Active,Normal Flow
+QM-3127,2026-09-24,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),7,20.1,39,Busy,Threshold Breached (>4)
+QM-3128,2026-09-24,18:00:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),9,22.3,30,Busy,Threshold Breached (>4)
+QM-3129,2026-09-24,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 1 (Express & UPI),7,8.7,25,Busy,Threshold Breached (>4)
+QM-3130,2026-09-24,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 2 (Standard Lane),9,19.2,33,Busy,Threshold Breached (>4)
+QM-3131,2026-09-24,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 3 (Bulk & Festive Cart),9,26.2,40,Busy,Threshold Breached (>4)
+QM-3132,2026-09-24,20:30:00,Ganesh Chaturthi & Ganeshotsav,September (Bhadrapada),Late Monsoon - Humid & Showers,cam_03,Counter 4 (Customer Service & Overflow),2,5.2,30,Active,Normal Flow
+QM-3133,2026-09-25,12:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 1 (Express & UPI),5,6.2,30,Busy,Threshold Breached (>4)
+QM-3134,2026-09-25,12:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 2 (Standard Lane),1,1.9,29,Active,Normal Flow
+QM-3135,2026-09-25,12:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 3 (Bulk & Festive Cart),1,3.1,33,Active,Normal Flow
+QM-3136,2026-09-25,12:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,39,Busy,Moderate Queue
+QM-3137,2026-09-25,18:00:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 1 (Express & UPI),2,2.8,39,Active,Normal Flow
+QM-3138,2026-09-25,18:00:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 2 (Standard Lane),4,8.2,30,Busy,Moderate Queue
+QM-3139,2026-09-25,18:00:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,39,Busy,Moderate Queue
+QM-3140,2026-09-25,18:00:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 4 (Customer Service & Overflow),7,17.7,24,Busy,Threshold Breached (>4)
+QM-3141,2026-09-25,20:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 1 (Express & UPI),4,4.9,24,Busy,Moderate Queue
+QM-3142,2026-09-25,20:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 2 (Standard Lane),2,3.9,26,Active,Normal Flow
+QM-3143,2026-09-25,20:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 3 (Bulk & Festive Cart),7,20.5,39,Busy,Threshold Breached (>4)
+QM-3144,2026-09-25,20:30:00,Anant Chaturdashi (Ganesh Visarjan),September (Bhadrapada),Late Monsoon - Warm Breeze,cam_03,Counter 4 (Customer Service & Overflow),9,22.5,39,Busy,Threshold Breached (>4)
+QM-3145,2026-09-26,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),5,5.7,29,Busy,Threshold Breached (>4)
+QM-3146,2026-09-26,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.3,25,Active,Normal Flow
+QM-3147,2026-09-26,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,38,Busy,Threshold Breached (>4)
+QM-3148,2026-09-26,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,25,Active,Normal Flow
+QM-3149,2026-09-26,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.8,29,Active,Normal Flow
+QM-3150,2026-09-26,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.4,38,Busy,Threshold Breached (>4)
+QM-3151,2026-09-26,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,26.3,36,Busy,Threshold Breached (>4)
+QM-3152,2026-09-26,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.8,32,Busy,Threshold Breached (>4)
+QM-3153,2026-09-26,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),7,8.4,27,Busy,Threshold Breached (>4)
+QM-3154,2026-09-26,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),7,15.0,39,Busy,Threshold Breached (>4)
+QM-3155,2026-09-26,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,5.7,27,Active,Normal Flow
+QM-3156,2026-09-26,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,34,Busy,Moderate Queue
+QM-3157,2026-09-27,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),1,1.1,27,Active,Normal Flow
+QM-3158,2026-09-27,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),5,10.8,40,Busy,Threshold Breached (>4)
+QM-3159,2026-09-27,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,34,Active,Normal Flow
+QM-3160,2026-09-27,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),1,2.3,26,Active,Normal Flow
+QM-3161,2026-09-27,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),9,11.2,25,Busy,Threshold Breached (>4)
+QM-3162,2026-09-27,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.2,26,Busy,Threshold Breached (>4)
+QM-3163,2026-09-27,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.3,38,Busy,Threshold Breached (>4)
+QM-3164,2026-09-27,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,17.5,32,Busy,Threshold Breached (>4)
+QM-3165,2026-09-27,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.5,29,Active,Normal Flow
+QM-3166,2026-09-27,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.2,32,Busy,Threshold Breached (>4)
+QM-3167,2026-09-27,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,31,Busy,Moderate Queue
+QM-3168,2026-09-27,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.7,32,Busy,Threshold Breached (>4)
+QM-3169,2026-09-28,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),1,1.3,28,Active,Normal Flow
+QM-3170,2026-09-28,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.3,33,Active,Normal Flow
+QM-3171,2026-09-28,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,32,Busy,Moderate Queue
+QM-3172,2026-09-28,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),1,2.6,36,Active,Normal Flow
+QM-3173,2026-09-28,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),9,10.5,29,Busy,Threshold Breached (>4)
+QM-3174,2026-09-28,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),7,15.1,27,Busy,Threshold Breached (>4)
+QM-3175,2026-09-28,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,5.7,28,Active,Normal Flow
+QM-3176,2026-09-28,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,29,Busy,Moderate Queue
+QM-3177,2026-09-28,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),9,10.6,25,Busy,Threshold Breached (>4)
+QM-3178,2026-09-28,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.4,33,Busy,Moderate Queue
+QM-3179,2026-09-28,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.4,26,Busy,Threshold Breached (>4)
+QM-3180,2026-09-28,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.4,25,Busy,Moderate Queue
+QM-3181,2026-09-29,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),1,1.2,30,Active,Normal Flow
+QM-3182,2026-09-29,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.6,26,Busy,Moderate Queue
+QM-3183,2026-09-29,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),1,2.8,28,Active,Normal Flow
+QM-3184,2026-09-29,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,13.0,29,Busy,Threshold Breached (>4)
+QM-3185,2026-09-29,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.2,27,Active,Normal Flow
+QM-3186,2026-09-29,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),7,14.5,30,Busy,Threshold Breached (>4)
+QM-3187,2026-09-29,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,32,Active,Normal Flow
+QM-3188,2026-09-29,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,29,Busy,Moderate Queue
+QM-3189,2026-09-29,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.8,36,Active,Normal Flow
+QM-3190,2026-09-29,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.3,29,Busy,Moderate Queue
+QM-3191,2026-09-29,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,6.3,34,Active,Normal Flow
+QM-3192,2026-09-29,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,36,Busy,Threshold Breached (>4)
+QM-3193,2026-09-30,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),5,5.8,25,Busy,Threshold Breached (>4)
+QM-3194,2026-09-30,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),5,10.8,40,Busy,Threshold Breached (>4)
+QM-3195,2026-09-30,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,33,Busy,Threshold Breached (>4)
+QM-3196,2026-09-30,12:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),1,2.8,33,Active,Normal Flow
+QM-3197,2026-09-30,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),9,11.0,40,Busy,Threshold Breached (>4)
+QM-3198,2026-09-30,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.5,35,Active,Normal Flow
+QM-3199,2026-09-30,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,24,Busy,Threshold Breached (>4)
+QM-3200,2026-09-30,18:00:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.1,38,Busy,Moderate Queue
+QM-3201,2026-09-30,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.8,32,Active,Normal Flow
+QM-3202,2026-09-30,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 2 (Standard Lane),9,18.8,40,Busy,Threshold Breached (>4)
+QM-3203,2026-09-30,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,28,Busy,Moderate Queue
+QM-3204,2026-09-30,20:30:00,Pitru Paksha (Shradh Begins),September (Bhadrapada),Monsoon Retreat - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,18.0,35,Busy,Threshold Breached (>4)
+QM-3205,2026-10-01,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.1,27,Busy,Moderate Queue
+QM-3206,2026-10-01,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),1,2.3,28,Active,Normal Flow
+QM-3207,2026-10-01,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,29,Busy,Threshold Breached (>4)
+QM-3208,2026-10-01,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,35,Active,Normal Flow
+QM-3209,2026-10-01,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),7,8.2,38,Busy,Threshold Breached (>4)
+QM-3210,2026-10-01,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.7,25,Busy,Moderate Queue
+QM-3211,2026-10-01,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,12.1,28,Busy,Moderate Queue
+QM-3212,2026-10-01,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,17.7,26,Busy,Threshold Breached (>4)
+QM-3213,2026-10-01,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),7,8.6,25,Busy,Threshold Breached (>4)
+QM-3214,2026-10-01,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.3,28,Busy,Moderate Queue
+QM-3215,2026-10-01,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,26.2,35,Busy,Threshold Breached (>4)
+QM-3216,2026-10-01,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,37,Active,Normal Flow
+QM-3217,2026-10-02,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.2,27,Busy,Moderate Queue
+QM-3218,2026-10-02,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.4,38,Active,Normal Flow
+QM-3219,2026-10-02,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.6,26,Busy,Threshold Breached (>4)
+QM-3220,2026-10-02,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,12.9,39,Busy,Threshold Breached (>4)
+QM-3221,2026-10-02,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.2,39,Busy,Moderate Queue
+QM-3222,2026-10-02,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.3,37,Busy,Moderate Queue
+QM-3223,2026-10-02,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.4,24,Busy,Threshold Breached (>4)
+QM-3224,2026-10-02,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.8,26,Busy,Threshold Breached (>4)
+QM-3225,2026-10-02,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),9,11.0,33,Busy,Threshold Breached (>4)
+QM-3226,2026-10-02,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),9,18.8,38,Busy,Threshold Breached (>4)
+QM-3227,2026-10-02,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.8,39,Busy,Moderate Queue
+QM-3228,2026-10-02,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,31,Busy,Moderate Queue
+QM-3229,2026-10-03,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.5,33,Active,Normal Flow
+QM-3230,2026-10-03,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.6,38,Active,Normal Flow
+QM-3231,2026-10-03,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,34,Busy,Moderate Queue
+QM-3232,2026-10-03,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),1,2.7,36,Active,Normal Flow
+QM-3233,2026-10-03,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),9,11.2,32,Busy,Threshold Breached (>4)
+QM-3234,2026-10-03,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.6,24,Busy,Moderate Queue
+QM-3235,2026-10-03,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,40,Busy,Threshold Breached (>4)
+QM-3236,2026-10-03,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,31,Busy,Moderate Queue
+QM-3237,2026-10-03,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,4.8,32,Busy,Moderate Queue
+QM-3238,2026-10-03,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),7,14.8,25,Busy,Threshold Breached (>4)
+QM-3239,2026-10-03,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,24,Active,Normal Flow
+QM-3240,2026-10-03,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,36,Busy,Moderate Queue
+QM-3241,2026-10-04,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),1,0.9,34,Active,Normal Flow
+QM-3242,2026-10-04,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),1,1.8,37,Active,Normal Flow
+QM-3243,2026-10-04,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,6.0,25,Active,Normal Flow
+QM-3244,2026-10-04,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,12.6,32,Busy,Threshold Breached (>4)
+QM-3245,2026-10-04,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,4.7,24,Busy,Moderate Queue
+QM-3246,2026-10-04,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.8,30,Busy,Moderate Queue
+QM-3247,2026-10-04,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.3,34,Busy,Threshold Breached (>4)
+QM-3248,2026-10-04,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.6,37,Busy,Threshold Breached (>4)
+QM-3249,2026-10-04,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,4.5,33,Busy,Moderate Queue
+QM-3250,2026-10-04,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.3,25,Busy,Moderate Queue
+QM-3251,2026-10-04,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,28,Busy,Threshold Breached (>4)
+QM-3252,2026-10-04,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,24,Busy,Moderate Queue
+QM-3253,2026-10-05,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),1,1.6,34,Active,Normal Flow
+QM-3254,2026-10-05,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),5,10.3,31,Busy,Threshold Breached (>4)
+QM-3255,2026-10-05,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.8,28,Busy,Threshold Breached (>4)
+QM-3256,2026-10-05,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,39,Active,Normal Flow
+QM-3257,2026-10-05,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),9,11.3,29,Busy,Threshold Breached (>4)
+QM-3258,2026-10-05,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.6,35,Active,Normal Flow
+QM-3259,2026-10-05,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.4,30,Busy,Moderate Queue
+QM-3260,2026-10-05,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,32,Busy,Moderate Queue
+QM-3261,2026-10-05,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.0,24,Busy,Moderate Queue
+QM-3262,2026-10-05,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.4,30,Busy,Moderate Queue
+QM-3263,2026-10-05,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.0,39,Busy,Threshold Breached (>4)
+QM-3264,2026-10-05,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.5,40,Busy,Threshold Breached (>4)
+QM-3265,2026-10-06,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),5,6.4,39,Busy,Threshold Breached (>4)
+QM-3266,2026-10-06,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.3,25,Active,Normal Flow
+QM-3267,2026-10-06,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,39,Busy,Threshold Breached (>4)
+QM-3268,2026-10-06,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,12.2,39,Busy,Threshold Breached (>4)
+QM-3269,2026-10-06,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.4,28,Active,Normal Flow
+QM-3270,2026-10-06,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),7,15.1,37,Busy,Threshold Breached (>4)
+QM-3271,2026-10-06,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.5,33,Busy,Threshold Breached (>4)
+QM-3272,2026-10-06,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,29,Busy,Threshold Breached (>4)
+QM-3273,2026-10-06,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.3,37,Active,Normal Flow
+QM-3274,2026-10-06,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.1,32,Busy,Threshold Breached (>4)
+QM-3275,2026-10-06,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,12.1,24,Busy,Moderate Queue
+QM-3276,2026-10-06,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,17.4,29,Busy,Threshold Breached (>4)
+QM-3277,2026-10-07,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.8,31,Active,Normal Flow
+QM-3278,2026-10-07,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.5,35,Busy,Moderate Queue
+QM-3279,2026-10-07,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.7,24,Busy,Moderate Queue
+QM-3280,2026-10-07,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,12.9,37,Busy,Threshold Breached (>4)
+QM-3281,2026-10-07,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.1,28,Busy,Moderate Queue
+QM-3282,2026-10-07,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.3,30,Active,Normal Flow
+QM-3283,2026-10-07,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.2,37,Busy,Threshold Breached (>4)
+QM-3284,2026-10-07,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.4,24,Busy,Threshold Breached (>4)
+QM-3285,2026-10-07,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.0,25,Busy,Moderate Queue
+QM-3286,2026-10-07,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.2,27,Busy,Threshold Breached (>4)
+QM-3287,2026-10-07,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,5.7,32,Active,Normal Flow
+QM-3288,2026-10-07,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),7,18.0,34,Busy,Threshold Breached (>4)
+QM-3289,2026-10-08,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),1,1.5,25,Active,Normal Flow
+QM-3290,2026-10-08,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),1,2.3,34,Active,Normal Flow
+QM-3291,2026-10-08,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.8,34,Busy,Moderate Queue
+QM-3292,2026-10-08,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,35,Busy,Moderate Queue
+QM-3293,2026-10-08,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),4,5.0,29,Busy,Moderate Queue
+QM-3294,2026-10-08,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.0,25,Active,Normal Flow
+QM-3295,2026-10-08,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,32,Active,Normal Flow
+QM-3296,2026-10-08,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.8,28,Busy,Threshold Breached (>4)
+QM-3297,2026-10-08,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),9,10.5,34,Busy,Threshold Breached (>4)
+QM-3298,2026-10-08,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.8,26,Busy,Moderate Queue
+QM-3299,2026-10-08,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,39,Busy,Moderate Queue
+QM-3300,2026-10-08,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,34,Active,Normal Flow
+QM-3301,2026-10-09,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.1,32,Active,Normal Flow
+QM-3302,2026-10-09,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.3,31,Active,Normal Flow
+QM-3303,2026-10-09,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),1,2.7,34,Active,Normal Flow
+QM-3304,2026-10-09,12:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),5,12.8,29,Busy,Threshold Breached (>4)
+QM-3305,2026-10-09,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.4,39,Active,Normal Flow
+QM-3306,2026-10-09,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.3,24,Busy,Moderate Queue
+QM-3307,2026-10-09,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.4,26,Busy,Threshold Breached (>4)
+QM-3308,2026-10-09,18:00:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,40,Busy,Moderate Queue
+QM-3309,2026-10-09,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.4,30,Active,Normal Flow
+QM-3310,2026-10-09,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 2 (Standard Lane),2,4.4,25,Active,Normal Flow
+QM-3311,2026-10-09,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),9,26.2,40,Busy,Threshold Breached (>4)
+QM-3312,2026-10-09,20:30:00,Pitru Paksha / Mahalaya,October (Ashwin),Autumn (Sharad Ritu) - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.7,24,Busy,Threshold Breached (>4)
+QM-3313,2026-10-10,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),5,6.1,25,Busy,Threshold Breached (>4)
+QM-3314,2026-10-10,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),5,10.3,27,Busy,Threshold Breached (>4)
+QM-3315,2026-10-10,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),1,2.9,39,Active,Normal Flow
+QM-3316,2026-10-10,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),5,12.2,40,Busy,Threshold Breached (>4)
+QM-3317,2026-10-10,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.3,37,Busy,Moderate Queue
+QM-3318,2026-10-10,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,18.9,31,Busy,Threshold Breached (>4)
+QM-3319,2026-10-10,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,39,Active,Normal Flow
+QM-3320,2026-10-10,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.0,32,Active,Normal Flow
+QM-3321,2026-10-10,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,4.7,34,Busy,Moderate Queue
+QM-3322,2026-10-10,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),2,4.5,30,Active,Normal Flow
+QM-3323,2026-10-10,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,37,Busy,Moderate Queue
+QM-3324,2026-10-10,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,35,Active,Normal Flow
+QM-3325,2026-10-11,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),5,6.4,28,Busy,Threshold Breached (>4)
+QM-3326,2026-10-11,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.4,30,Busy,Moderate Queue
+QM-3327,2026-10-11,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.3,31,Active,Normal Flow
+QM-3328,2026-10-11,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),1,2.8,32,Active,Normal Flow
+QM-3329,2026-10-11,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.6,37,Busy,Threshold Breached (>4)
+QM-3330,2026-10-11,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),2,4.1,37,Active,Normal Flow
+QM-3331,2026-10-11,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.4,24,Busy,Moderate Queue
+QM-3332,2026-10-11,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.9,28,Busy,Threshold Breached (>4)
+QM-3333,2026-10-11,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.4,35,Busy,Threshold Breached (>4)
+QM-3334,2026-10-11,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.6,40,Busy,Moderate Queue
+QM-3335,2026-10-11,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,35,Active,Normal Flow
+QM-3336,2026-10-11,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,34,Busy,Threshold Breached (>4)
+QM-3337,2026-10-12,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),5,6.2,35,Busy,Threshold Breached (>4)
+QM-3338,2026-10-12,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),5,10.7,35,Busy,Threshold Breached (>4)
+QM-3339,2026-10-12,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,25,Busy,Threshold Breached (>4)
+QM-3340,2026-10-12,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.5,39,Active,Normal Flow
+QM-3341,2026-10-12,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.6,38,Busy,Threshold Breached (>4)
+QM-3342,2026-10-12,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),7,15.1,28,Busy,Threshold Breached (>4)
+QM-3343,2026-10-12,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.3,34,Busy,Threshold Breached (>4)
+QM-3344,2026-10-12,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,26,Active,Normal Flow
+QM-3345,2026-10-12,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.9,37,Busy,Threshold Breached (>4)
+QM-3346,2026-10-12,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.3,39,Busy,Moderate Queue
+QM-3347,2026-10-12,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,39,Busy,Moderate Queue
+QM-3348,2026-10-12,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.7,39,Busy,Threshold Breached (>4)
+QM-3349,2026-10-13,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,4.9,30,Busy,Moderate Queue
+QM-3350,2026-10-13,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),1,2.5,35,Active,Normal Flow
+QM-3351,2026-10-13,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.9,33,Busy,Threshold Breached (>4)
+QM-3352,2026-10-13,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,4.9,36,Active,Normal Flow
+QM-3353,2026-10-13,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,4.5,30,Busy,Moderate Queue
+QM-3354,2026-10-13,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,19.1,31,Busy,Threshold Breached (>4)
+QM-3355,2026-10-13,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.8,33,Busy,Moderate Queue
+QM-3356,2026-10-13,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,30,Active,Normal Flow
+QM-3357,2026-10-13,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.3,38,Busy,Moderate Queue
+QM-3358,2026-10-13,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.2,26,Busy,Moderate Queue
+QM-3359,2026-10-13,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,31,Busy,Threshold Breached (>4)
+QM-3360,2026-10-13,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,10.3,24,Busy,Moderate Queue
+QM-3361,2026-10-14,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),1,1.4,35,Active,Normal Flow
+QM-3362,2026-10-14,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),2,4.3,34,Active,Normal Flow
+QM-3363,2026-10-14,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,32,Busy,Threshold Breached (>4)
+QM-3364,2026-10-14,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.7,33,Busy,Moderate Queue
+QM-3365,2026-10-14,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.6,27,Busy,Threshold Breached (>4)
+QM-3366,2026-10-14,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.8,24,Busy,Moderate Queue
+QM-3367,2026-10-14,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,34,Busy,Threshold Breached (>4)
+QM-3368,2026-10-14,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,25,Active,Normal Flow
+QM-3369,2026-10-14,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),9,11.3,40,Busy,Threshold Breached (>4)
+QM-3370,2026-10-14,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.4,27,Busy,Moderate Queue
+QM-3371,2026-10-14,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.3,30,Busy,Moderate Queue
+QM-3372,2026-10-14,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.4,32,Busy,Threshold Breached (>4)
+QM-3373,2026-10-15,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.3,36,Busy,Moderate Queue
+QM-3374,2026-10-15,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.3,24,Busy,Moderate Queue
+QM-3375,2026-10-15,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,28,Busy,Threshold Breached (>4)
+QM-3376,2026-10-15,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,39,Active,Normal Flow
+QM-3377,2026-10-15,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.1,28,Busy,Moderate Queue
+QM-3378,2026-10-15,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,19.3,36,Busy,Threshold Breached (>4)
+QM-3379,2026-10-15,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.5,31,Busy,Moderate Queue
+QM-3380,2026-10-15,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,35,Active,Normal Flow
+QM-3381,2026-10-15,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.4,29,Busy,Threshold Breached (>4)
+QM-3382,2026-10-15,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.6,26,Busy,Moderate Queue
+QM-3383,2026-10-15,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,28,Busy,Moderate Queue
+QM-3384,2026-10-15,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,26,Active,Normal Flow
+QM-3385,2026-10-16,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.0,32,Busy,Moderate Queue
+QM-3386,2026-10-16,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),1,1.8,30,Active,Normal Flow
+QM-3387,2026-10-16,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),1,3.1,38,Active,Normal Flow
+QM-3388,2026-10-16,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),5,12.9,28,Busy,Threshold Breached (>4)
+QM-3389,2026-10-16,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.0,39,Busy,Moderate Queue
+QM-3390,2026-10-16,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.3,34,Busy,Moderate Queue
+QM-3391,2026-10-16,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,26.6,40,Busy,Threshold Breached (>4)
+QM-3392,2026-10-16,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.9,40,Busy,Threshold Breached (>4)
+QM-3393,2026-10-16,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),9,10.6,33,Busy,Threshold Breached (>4)
+QM-3394,2026-10-16,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,19.3,34,Busy,Threshold Breached (>4)
+QM-3395,2026-10-16,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.3,32,Active,Normal Flow
+QM-3396,2026-10-16,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,35,Busy,Moderate Queue
+QM-3397,2026-10-17,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),2,2.1,28,Active,Normal Flow
+QM-3398,2026-10-17,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),5,10.3,38,Busy,Threshold Breached (>4)
+QM-3399,2026-10-17,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),1,3.3,32,Active,Normal Flow
+QM-3400,2026-10-17,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),1,2.7,33,Active,Normal Flow
+QM-3401,2026-10-17,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),9,10.6,25,Busy,Threshold Breached (>4)
+QM-3402,2026-10-17,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),2,4.0,38,Active,Normal Flow
+QM-3403,2026-10-17,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.2,30,Busy,Threshold Breached (>4)
+QM-3404,2026-10-17,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,28,Busy,Moderate Queue
+QM-3405,2026-10-17,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,4.6,34,Busy,Moderate Queue
+QM-3406,2026-10-17,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),2,4.4,32,Active,Normal Flow
+QM-3407,2026-10-17,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,38,Active,Normal Flow
+QM-3408,2026-10-17,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,25,Busy,Threshold Breached (>4)
+QM-3409,2026-10-18,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),4,5.2,31,Busy,Moderate Queue
+QM-3410,2026-10-18,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),1,2.1,30,Active,Normal Flow
+QM-3411,2026-10-18,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.8,37,Busy,Moderate Queue
+QM-3412,2026-10-18,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,28,Active,Normal Flow
+QM-3413,2026-10-18,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),9,11.0,32,Busy,Threshold Breached (>4)
+QM-3414,2026-10-18,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,18.7,37,Busy,Threshold Breached (>4)
+QM-3415,2026-10-18,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.6,34,Busy,Threshold Breached (>4)
+QM-3416,2026-10-18,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.5,37,Busy,Threshold Breached (>4)
+QM-3417,2026-10-18,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),9,10.9,28,Busy,Threshold Breached (>4)
+QM-3418,2026-10-18,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,18.7,40,Busy,Threshold Breached (>4)
+QM-3419,2026-10-18,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.7,34,Active,Normal Flow
+QM-3420,2026-10-18,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.0,31,Active,Normal Flow
+QM-3421,2026-10-19,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),2,2.5,31,Active,Normal Flow
+QM-3422,2026-10-19,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),4,8.7,40,Busy,Moderate Queue
+QM-3423,2026-10-19,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,24,Active,Normal Flow
+QM-3424,2026-10-19,12:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.7,29,Busy,Moderate Queue
+QM-3425,2026-10-19,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.5,29,Busy,Threshold Breached (>4)
+QM-3426,2026-10-19,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,19.1,28,Busy,Threshold Breached (>4)
+QM-3427,2026-10-19,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.8,26,Busy,Threshold Breached (>4)
+QM-3428,2026-10-19,18:00:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,27,Active,Normal Flow
+QM-3429,2026-10-19,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 1 (Express & UPI),7,8.4,35,Busy,Threshold Breached (>4)
+QM-3430,2026-10-19,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 2 (Standard Lane),9,19.3,39,Busy,Threshold Breached (>4)
+QM-3431,2026-10-19,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.8,32,Active,Normal Flow
+QM-3432,2026-10-19,20:30:00,Sharad Navratri & Durga Puja,October (Ashwin),Autumn (Sharad Ritu) - Sunny & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,33,Busy,Threshold Breached (>4)
+QM-3433,2026-10-20,12:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 1 (Express & UPI),1,1.1,30,Active,Normal Flow
+QM-3434,2026-10-20,12:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 2 (Standard Lane),4,8.6,39,Busy,Moderate Queue
+QM-3435,2026-10-20,12:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),5,14.4,24,Busy,Threshold Breached (>4)
+QM-3436,2026-10-20,12:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,37,Busy,Moderate Queue
+QM-3437,2026-10-20,18:00:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 1 (Express & UPI),2,2.3,28,Active,Normal Flow
+QM-3438,2026-10-20,18:00:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 2 (Standard Lane),9,19.3,25,Busy,Threshold Breached (>4)
+QM-3439,2026-10-20,18:00:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,28,Busy,Moderate Queue
+QM-3440,2026-10-20,18:00:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,31,Active,Normal Flow
+QM-3441,2026-10-20,20:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 1 (Express & UPI),4,5.3,40,Busy,Moderate Queue
+QM-3442,2026-10-20,20:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 2 (Standard Lane),9,19.2,32,Busy,Threshold Breached (>4)
+QM-3443,2026-10-20,20:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,32,Active,Normal Flow
+QM-3444,2026-10-20,20:30:00,Dussehra (Vijayadashami),October (Ashwin),Autumn - Clear Skies & Crisp,cam_03,Counter 4 (Customer Service & Overflow),2,4.8,34,Active,Normal Flow
+QM-3445,2026-10-21,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),5,6.2,39,Busy,Threshold Breached (>4)
+QM-3446,2026-10-21,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),1,2.3,25,Active,Normal Flow
+QM-3447,2026-10-21,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.8,39,Active,Normal Flow
+QM-3448,2026-10-21,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),1,2.8,31,Active,Normal Flow
+QM-3449,2026-10-21,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.4,25,Busy,Threshold Breached (>4)
+QM-3450,2026-10-21,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),9,19.2,32,Busy,Threshold Breached (>4)
+QM-3451,2026-10-21,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,26.0,34,Busy,Threshold Breached (>4)
+QM-3452,2026-10-21,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.2,37,Busy,Threshold Breached (>4)
+QM-3453,2026-10-21,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.8,31,Busy,Threshold Breached (>4)
+QM-3454,2026-10-21,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.7,34,Busy,Moderate Queue
+QM-3455,2026-10-21,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.5,33,Active,Normal Flow
+QM-3456,2026-10-21,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,23.0,33,Busy,Threshold Breached (>4)
+QM-3457,2026-10-22,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),4,4.5,36,Busy,Moderate Queue
+QM-3458,2026-10-22,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),5,10.5,26,Busy,Threshold Breached (>4)
+QM-3459,2026-10-22,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),1,2.8,25,Active,Normal Flow
+QM-3460,2026-10-22,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,29,Active,Normal Flow
+QM-3461,2026-10-22,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),4,4.6,39,Busy,Moderate Queue
+QM-3462,2026-10-22,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.3,38,Busy,Moderate Queue
+QM-3463,2026-10-22,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.8,32,Active,Normal Flow
+QM-3464,2026-10-22,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,40,Busy,Moderate Queue
+QM-3465,2026-10-22,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),2,2.3,28,Active,Normal Flow
+QM-3466,2026-10-22,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.6,40,Active,Normal Flow
+QM-3467,2026-10-22,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.5,40,Busy,Moderate Queue
+QM-3468,2026-10-22,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,18.0,33,Busy,Threshold Breached (>4)
+QM-3469,2026-10-23,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),2,2.9,39,Active,Normal Flow
+QM-3470,2026-10-23,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.8,34,Busy,Moderate Queue
+QM-3471,2026-10-23,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.5,28,Busy,Moderate Queue
+QM-3472,2026-10-23,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,33,Busy,Moderate Queue
+QM-3473,2026-10-23,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.9,32,Busy,Threshold Breached (>4)
+QM-3474,2026-10-23,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.0,36,Active,Normal Flow
+QM-3475,2026-10-23,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.8,28,Active,Normal Flow
+QM-3476,2026-10-23,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,10.4,39,Busy,Moderate Queue
+QM-3477,2026-10-23,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),9,10.7,33,Busy,Threshold Breached (>4)
+QM-3478,2026-10-23,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.8,38,Busy,Moderate Queue
+QM-3479,2026-10-23,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,31,Busy,Moderate Queue
+QM-3480,2026-10-23,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.9,28,Busy,Threshold Breached (>4)
+QM-3481,2026-10-24,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),1,1.1,35,Active,Normal Flow
+QM-3482,2026-10-24,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.1,40,Active,Normal Flow
+QM-3483,2026-10-24,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.2,34,Busy,Threshold Breached (>4)
+QM-3484,2026-10-24,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),1,2.6,28,Active,Normal Flow
+QM-3485,2026-10-24,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),2,2.6,25,Active,Normal Flow
+QM-3486,2026-10-24,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.2,24,Busy,Moderate Queue
+QM-3487,2026-10-24,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.0,26,Busy,Threshold Breached (>4)
+QM-3488,2026-10-24,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,35,Busy,Moderate Queue
+QM-3489,2026-10-24,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),9,10.6,25,Busy,Threshold Breached (>4)
+QM-3490,2026-10-24,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.1,39,Active,Normal Flow
+QM-3491,2026-10-24,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,26.3,34,Busy,Threshold Breached (>4)
+QM-3492,2026-10-24,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.2,28,Busy,Threshold Breached (>4)
+QM-3493,2026-10-25,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),4,5.1,35,Busy,Moderate Queue
+QM-3494,2026-10-25,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.2,39,Busy,Moderate Queue
+QM-3495,2026-10-25,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,34,Active,Normal Flow
+QM-3496,2026-10-25,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),5,12.3,24,Busy,Threshold Breached (>4)
+QM-3497,2026-10-25,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),9,11.2,32,Busy,Threshold Breached (>4)
+QM-3498,2026-10-25,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.4,40,Busy,Moderate Queue
+QM-3499,2026-10-25,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,38,Active,Normal Flow
+QM-3500,2026-10-25,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,4.9,37,Active,Normal Flow
+QM-3501,2026-10-25,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),9,10.9,36,Busy,Threshold Breached (>4)
+QM-3502,2026-10-25,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.3,30,Busy,Moderate Queue
+QM-3503,2026-10-25,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.5,28,Active,Normal Flow
+QM-3504,2026-10-25,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.7,34,Busy,Threshold Breached (>4)
+QM-3505,2026-10-26,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),1,1.4,25,Active,Normal Flow
+QM-3506,2026-10-26,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.6,26,Busy,Moderate Queue
+QM-3507,2026-10-26,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),5,14.9,31,Busy,Threshold Breached (>4)
+QM-3508,2026-10-26,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),5,12.5,30,Busy,Threshold Breached (>4)
+QM-3509,2026-10-26,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),4,4.9,25,Busy,Moderate Queue
+QM-3510,2026-10-26,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.8,34,Busy,Moderate Queue
+QM-3511,2026-10-26,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,37,Active,Normal Flow
+QM-3512,2026-10-26,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),4,10.3,39,Busy,Moderate Queue
+QM-3513,2026-10-26,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.2,38,Busy,Threshold Breached (>4)
+QM-3514,2026-10-26,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.0,26,Active,Normal Flow
+QM-3515,2026-10-26,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),2,6.0,39,Active,Normal Flow
+QM-3516,2026-10-26,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.5,26,Busy,Threshold Breached (>4)
+QM-3517,2026-10-27,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),5,6.3,40,Busy,Threshold Breached (>4)
+QM-3518,2026-10-27,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.3,36,Active,Normal Flow
+QM-3519,2026-10-27,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,32,Busy,Moderate Queue
+QM-3520,2026-10-27,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),5,12.6,37,Busy,Threshold Breached (>4)
+QM-3521,2026-10-27,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.2,29,Busy,Threshold Breached (>4)
+QM-3522,2026-10-27,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.5,34,Active,Normal Flow
+QM-3523,2026-10-27,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),9,26.1,30,Busy,Threshold Breached (>4)
+QM-3524,2026-10-27,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),9,22.9,33,Busy,Threshold Breached (>4)
+QM-3525,2026-10-27,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.8,38,Busy,Threshold Breached (>4)
+QM-3526,2026-10-27,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.5,38,Busy,Moderate Queue
+QM-3527,2026-10-27,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.7,38,Busy,Threshold Breached (>4)
+QM-3528,2026-10-27,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,4.9,28,Active,Normal Flow
+QM-3529,2026-10-28,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),5,6.2,31,Busy,Threshold Breached (>4)
+QM-3530,2026-10-28,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),1,1.9,27,Active,Normal Flow
+QM-3531,2026-10-28,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.7,35,Busy,Moderate Queue
+QM-3532,2026-10-28,12:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,4.8,38,Active,Normal Flow
+QM-3533,2026-10-28,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),4,5.0,30,Busy,Moderate Queue
+QM-3534,2026-10-28,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),2,4.1,35,Active,Normal Flow
+QM-3535,2026-10-28,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),4,11.7,27,Busy,Moderate Queue
+QM-3536,2026-10-28,18:00:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,28,Busy,Threshold Breached (>4)
+QM-3537,2026-10-28,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 1 (Express & UPI),7,8.9,33,Busy,Threshold Breached (>4)
+QM-3538,2026-10-28,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 2 (Standard Lane),4,8.8,37,Busy,Moderate Queue
+QM-3539,2026-10-28,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 3 (Bulk & Festive Cart),7,20.7,27,Busy,Threshold Breached (>4)
+QM-3540,2026-10-28,20:30:00,Post-Dussehra Festive Rush,October (Ashwin),Autumn - Mild & Breezy,cam_03,Counter 4 (Customer Service & Overflow),2,5.3,32,Active,Normal Flow
+QM-3541,2026-10-29,12:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 1 (Express & UPI),5,6.5,32,Busy,Threshold Breached (>4)
+QM-3542,2026-10-29,12:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 2 (Standard Lane),4,8.5,39,Busy,Moderate Queue
+QM-3543,2026-10-29,12:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,28,Active,Normal Flow
+QM-3544,2026-10-29,12:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 4 (Customer Service & Overflow),5,12.3,32,Busy,Threshold Breached (>4)
+QM-3545,2026-10-29,18:00:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 1 (Express & UPI),2,2.6,33,Active,Normal Flow
+QM-3546,2026-10-29,18:00:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 2 (Standard Lane),4,8.5,28,Busy,Moderate Queue
+QM-3547,2026-10-29,18:00:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,29,Active,Normal Flow
+QM-3548,2026-10-29,18:00:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 4 (Customer Service & Overflow),7,17.7,25,Busy,Threshold Breached (>4)
+QM-3549,2026-10-29,20:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 1 (Express & UPI),9,11.2,30,Busy,Threshold Breached (>4)
+QM-3550,2026-10-29,20:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 2 (Standard Lane),7,14.4,34,Busy,Threshold Breached (>4)
+QM-3551,2026-10-29,20:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 3 (Bulk & Festive Cart),2,5.6,27,Active,Normal Flow
+QM-3552,2026-10-29,20:30:00,Karwa Chauth,October (Ashwin),Pre-Winter Cool Breeze,cam_03,Counter 4 (Customer Service & Overflow),7,17.7,37,Busy,Threshold Breached (>4)
+QM-3553,2026-10-30,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),5,6.5,27,Busy,Threshold Breached (>4)
+QM-3554,2026-10-30,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),1,2.3,29,Active,Normal Flow
+QM-3555,2026-10-30,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),2,6.3,29,Active,Normal Flow
+QM-3556,2026-10-30,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),5,12.3,36,Busy,Threshold Breached (>4)
+QM-3557,2026-10-30,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),7,8.6,37,Busy,Threshold Breached (>4)
+QM-3558,2026-10-30,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),2,4.0,27,Active,Normal Flow
+QM-3559,2026-10-30,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),9,26.0,24,Busy,Threshold Breached (>4)
+QM-3560,2026-10-30,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),7,17.5,35,Busy,Threshold Breached (>4)
+QM-3561,2026-10-30,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),4,5.0,24,Busy,Moderate Queue
+QM-3562,2026-10-30,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),7,15.1,29,Busy,Threshold Breached (>4)
+QM-3563,2026-10-30,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),7,20.1,40,Busy,Threshold Breached (>4)
+QM-3564,2026-10-30,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),4,10.4,27,Busy,Moderate Queue
+QM-3565,2026-10-31,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),2,2.5,31,Active,Normal Flow
+QM-3566,2026-10-31,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),2,4.5,34,Active,Normal Flow
+QM-3567,2026-10-31,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),4,11.7,29,Busy,Moderate Queue
+QM-3568,2026-10-31,12:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),1,2.4,39,Active,Normal Flow
+QM-3569,2026-10-31,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),9,10.7,27,Busy,Threshold Breached (>4)
+QM-3570,2026-10-31,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),7,14.7,26,Busy,Threshold Breached (>4)
+QM-3571,2026-10-31,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),4,12.1,30,Busy,Moderate Queue
+QM-3572,2026-10-31,18:00:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),9,22.9,38,Busy,Threshold Breached (>4)
+QM-3573,2026-10-31,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 1 (Express & UPI),7,8.2,39,Busy,Threshold Breached (>4)
+QM-3574,2026-10-31,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 2 (Standard Lane),9,18.6,36,Busy,Threshold Breached (>4)
+QM-3575,2026-10-31,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 3 (Bulk & Festive Cart),9,26.0,37,Busy,Threshold Breached (>4)
+QM-3576,2026-10-31,20:30:00,Ahoi Ashtami,October (Ashwin),Pre-Winter Mild,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,28,Busy,Threshold Breached (>4)
+QM-3577,2026-11-01,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),1,1.3,35,Active,Normal Flow
+QM-3578,2026-11-01,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.3,29,Busy,Moderate Queue
+QM-3579,2026-11-01,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),5,14.9,24,Busy,Threshold Breached (>4)
+QM-3580,2026-11-01,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),5,12.8,40,Busy,Threshold Breached (>4)
+QM-3581,2026-11-01,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),4,5.0,31,Busy,Moderate Queue
+QM-3582,2026-11-01,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.5,34,Busy,Moderate Queue
+QM-3583,2026-11-01,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,26.6,28,Busy,Threshold Breached (>4)
+QM-3584,2026-11-01,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,40,Busy,Threshold Breached (>4)
+QM-3585,2026-11-01,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),7,8.6,40,Busy,Threshold Breached (>4)
+QM-3586,2026-11-01,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.2,26,Busy,Moderate Queue
+QM-3587,2026-11-01,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),4,11.4,29,Busy,Moderate Queue
+QM-3588,2026-11-01,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),4,9.7,38,Busy,Moderate Queue
+QM-3589,2026-11-02,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),5,6.0,24,Busy,Threshold Breached (>4)
+QM-3590,2026-11-02,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.8,26,Busy,Moderate Queue
+QM-3591,2026-11-02,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),4,12.0,32,Busy,Moderate Queue
+QM-3592,2026-11-02,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),1,2.7,24,Active,Normal Flow
+QM-3593,2026-11-02,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),9,10.6,30,Busy,Threshold Breached (>4)
+QM-3594,2026-11-02,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.9,25,Busy,Moderate Queue
+QM-3595,2026-11-02,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,35,Busy,Threshold Breached (>4)
+QM-3596,2026-11-02,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),4,10.1,39,Busy,Moderate Queue
+QM-3597,2026-11-02,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),2,2.8,28,Active,Normal Flow
+QM-3598,2026-11-02,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),7,15.0,31,Busy,Threshold Breached (>4)
+QM-3599,2026-11-02,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,26.1,31,Busy,Threshold Breached (>4)
+QM-3600,2026-11-02,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,40,Busy,Threshold Breached (>4)
+QM-3601,2026-11-03,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),2,2.9,29,Active,Normal Flow
+QM-3602,2026-11-03,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),2,4.6,26,Active,Normal Flow
+QM-3603,2026-11-03,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),1,3.2,24,Active,Normal Flow
+QM-3604,2026-11-03,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),5,12.7,25,Busy,Threshold Breached (>4)
+QM-3605,2026-11-03,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),9,11.1,28,Busy,Threshold Breached (>4)
+QM-3606,2026-11-03,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.3,31,Busy,Moderate Queue
+QM-3607,2026-11-03,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,36,Busy,Moderate Queue
+QM-3608,2026-11-03,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),2,5.5,40,Active,Normal Flow
+QM-3609,2026-11-03,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),2,2.3,30,Active,Normal Flow
+QM-3610,2026-11-03,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.3,24,Busy,Moderate Queue
+QM-3611,2026-11-03,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),2,6.0,36,Active,Normal Flow
+QM-3612,2026-11-03,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,25,Active,Normal Flow
+QM-3613,2026-11-04,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),1,1.6,37,Active,Normal Flow
+QM-3614,2026-11-04,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),4,8.2,40,Busy,Moderate Queue
+QM-3615,2026-11-04,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,33,Busy,Moderate Queue
+QM-3616,2026-11-04,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),4,9.8,28,Busy,Moderate Queue
+QM-3617,2026-11-04,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),7,8.4,36,Busy,Threshold Breached (>4)
+QM-3618,2026-11-04,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),7,14.6,37,Busy,Threshold Breached (>4)
+QM-3619,2026-11-04,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),4,11.6,24,Busy,Moderate Queue
+QM-3620,2026-11-04,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),7,17.9,28,Busy,Threshold Breached (>4)
+QM-3621,2026-11-04,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),7,8.2,29,Busy,Threshold Breached (>4)
+QM-3622,2026-11-04,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),2,4.6,24,Active,Normal Flow
+QM-3623,2026-11-04,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,25.9,29,Busy,Threshold Breached (>4)
+QM-3624,2026-11-04,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),7,17.3,26,Busy,Threshold Breached (>4)
+QM-3625,2026-11-05,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),1,1.0,37,Active,Normal Flow
+QM-3626,2026-11-05,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),5,10.9,26,Busy,Threshold Breached (>4)
+QM-3627,2026-11-05,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),2,6.2,32,Active,Normal Flow
+QM-3628,2026-11-05,12:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),4,10.2,38,Busy,Moderate Queue
+QM-3629,2026-11-05,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),4,5.1,36,Busy,Moderate Queue
+QM-3630,2026-11-05,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),7,14.5,32,Busy,Threshold Breached (>4)
+QM-3631,2026-11-05,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,26.4,35,Busy,Threshold Breached (>4)
+QM-3632,2026-11-05,18:00:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,27,Active,Normal Flow
+QM-3633,2026-11-05,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 1 (Express & UPI),2,2.3,33,Active,Normal Flow
+QM-3634,2026-11-05,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 2 (Standard Lane),9,18.6,26,Busy,Threshold Breached (>4)
+QM-3635,2026-11-05,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 3 (Bulk & Festive Cart),9,26.5,32,Busy,Threshold Breached (>4)
+QM-3636,2026-11-05,20:30:00,Pre-Diwali Cleaning & Decor Rush,November (Kartik),Pre-Winter (Hemant Ritu) - Cool Night,cam_03,Counter 4 (Customer Service & Overflow),9,22.7,27,Busy,Threshold Breached (>4)
+QM-3637,2026-11-06,12:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 1 (Express & UPI),2,2.6,27,Active,Normal Flow
+QM-3638,2026-11-06,12:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 2 (Standard Lane),2,4.5,40,Active,Normal Flow
+QM-3639,2026-11-06,12:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 3 (Bulk & Festive Cart),5,14.7,24,Busy,Threshold Breached (>4)
+QM-3640,2026-11-06,12:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 4 (Customer Service & Overflow),4,9.9,36,Busy,Moderate Queue
+QM-3641,2026-11-06,18:00:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 1 (Express & UPI),7,8.4,26,Busy,Threshold Breached (>4)
+QM-3642,2026-11-06,18:00:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 2 (Standard Lane),2,4.5,32,Active,Normal Flow
+QM-3643,2026-11-06,18:00:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 3 (Bulk & Festive Cart),9,26.1,32,Busy,Threshold Breached (>4)
+QM-3644,2026-11-06,18:00:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 4 (Customer Service & Overflow),4,10.0,32,Busy,Moderate Queue
+QM-3645,2026-11-06,20:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 1 (Express & UPI),7,8.8,27,Busy,Threshold Breached (>4)
+QM-3646,2026-11-06,20:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 2 (Standard Lane),9,18.7,40,Busy,Threshold Breached (>4)
+QM-3647,2026-11-06,20:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 3 (Bulk & Festive Cart),2,5.8,32,Active,Normal Flow
+QM-3648,2026-11-06,20:30:00,Dhanteras (Shopping Day),November (Kartik),Pre-Winter - Pleasant & Cool,cam_03,Counter 4 (Customer Service & Overflow),2,5.4,36,Active,Normal Flow
+QM-3649,2026-11-07,12:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 1 (Express & UPI),5,5.7,31,Busy,Threshold Breached (>4)
+QM-3650,2026-11-07,12:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 2 (Standard Lane),2,4.0,35,Active,Normal Flow
+QM-3651,2026-11-07,12:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 3 (Bulk & Festive Cart),5,14.3,36,Busy,Threshold Breached (>4)
+QM-3652,2026-11-07,12:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 4 (Customer Service & Overflow),2,5.2,24,Active,Normal Flow
+QM-3653,2026-11-07,18:00:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 1 (Express & UPI),7,8.5,36,Busy,Threshold Breached (>4)
+QM-3654,2026-11-07,18:00:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 2 (Standard Lane),7,14.9,24,Busy,Threshold Breached (>4)
+QM-3655,2026-11-07,18:00:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 3 (Bulk & Festive Cart),4,11.9,28,Busy,Moderate Queue
+QM-3656,2026-11-07,18:00:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 4 (Customer Service & Overflow),2,5.1,37,Active,Normal Flow
+QM-3657,2026-11-07,20:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 1 (Express & UPI),7,8.4,40,Busy,Threshold Breached (>4)
+QM-3658,2026-11-07,20:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 2 (Standard Lane),7,14.4,35,Busy,Threshold Breached (>4)
+QM-3659,2026-11-07,20:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 3 (Bulk & Festive Cart),7,20.5,30,Busy,Threshold Breached (>4)
+QM-3660,2026-11-07,20:30:00,Naraka Chaturdashi (Choti Diwali),November (Kartik),Pre-Winter - Cool Evening,cam_03,Counter 4 (Customer Service & Overflow),4,10.3,34,Busy,Moderate Queue
+QM-3661,2026-11-08,12:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 1 (Express & UPI),1,1.1,37,Active,Normal Flow
+QM-3662,2026-11-08,12:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 2 (Standard Lane),2,4.2,36,Active,Normal Flow
+QM-3663,2026-11-08,12:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,29,Active,Normal Flow
+QM-3664,2026-11-08,12:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 4 (Customer Service & Overflow),4,10.5,31,Busy,Moderate Queue
+QM-3665,2026-11-08,18:00:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 1 (Express & UPI),7,8.6,29,Busy,Threshold Breached (>4)
+QM-3666,2026-11-08,18:00:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 2 (Standard Lane),2,4.0,28,Active,Normal Flow
+QM-3667,2026-11-08,18:00:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 3 (Bulk & Festive Cart),2,5.5,26,Active,Normal Flow
+QM-3668,2026-11-08,18:00:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 4 (Customer Service & Overflow),2,4.9,34,Active,Normal Flow
+QM-3669,2026-11-08,20:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 1 (Express & UPI),9,11.0,24,Busy,Threshold Breached (>4)
+QM-3670,2026-11-08,20:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 2 (Standard Lane),2,4.4,29,Active,Normal Flow
+QM-3671,2026-11-08,20:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 3 (Bulk & Festive Cart),2,5.9,24,Active,Normal Flow
+QM-3672,2026-11-08,20:30:00,Diwali (Deepawali & Lakshmi Puja),November (Kartik),Pre-Winter - Crisp & Cool,cam_03,Counter 4 (Customer Service & Overflow),7,17.8,28,Busy,Threshold Breached (>4)
+QM-3673,2026-11-09,12:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 1 (Express & UPI),5,6.4,33,Busy,Threshold Breached (>4)
+QM-3674,2026-11-09,12:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 2 (Standard Lane),5,10.4,24,Busy,Threshold Breached (>4)
+QM-3675,2026-11-09,12:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 3 (Bulk & Festive Cart),1,2.7,39,Active,Normal Flow
+QM-3676,2026-11-09,12:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 4 (Customer Service & Overflow),4,10.5,25,Busy,Moderate Queue
+QM-3677,2026-11-09,18:00:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 1 (Express & UPI),7,8.3,34,Busy,Threshold Breached (>4)
+QM-3678,2026-11-09,18:00:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 2 (Standard Lane),9,19.0,35,Busy,Threshold Breached (>4)
+QM-3679,2026-11-09,18:00:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 3 (Bulk & Festive Cart),7,20.2,39,Busy,Threshold Breached (>4)
+QM-3680,2026-11-09,18:00:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 4 (Customer Service & Overflow),9,22.5,34,Busy,Threshold Breached (>4)
+QM-3681,2026-11-09,20:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 1 (Express & UPI),2,2.6,33,Active,Normal Flow
+QM-3682,2026-11-09,20:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 2 (Standard Lane),4,8.5,24,Busy,Moderate Queue
+QM-3683,2026-11-09,20:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 3 (Bulk & Festive Cart),7,20.8,28,Busy,Threshold Breached (>4)
+QM-3684,2026-11-09,20:30:00,Post-Diwali Milan,November (Kartik),Pre-Winter - Mild Cool,cam_03,Counter 4 (Customer Service & Overflow),2,4.8,34,Active,Normal Flow
+QM-3685,2026-11-10,12:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 1 (Express & UPI),2,2.2,33,Active,Normal Flow
+QM-3686,2026-11-10,12:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 2 (Standard Lane),2,4.0,26,Active,Normal Flow
+QM-3687,2026-11-10,12:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),4,11.4,25,Busy,Moderate Queue
+QM-3688,2026-11-10,12:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 4 (Customer Service & Overflow),1,2.3,34,Active,Normal Flow
+QM-3689,2026-11-10,18:00:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 1 (Express & UPI),7,8.8,32,Busy,Threshold Breached (>4)
+QM-3690,2026-11-10,18:00:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 2 (Standard Lane),2,4.6,38,Active,Normal Flow
+QM-3691,2026-11-10,18:00:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),9,26.5,40,Busy,Threshold Breached (>4)
+QM-3692,2026-11-10,18:00:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 4 (Customer Service & Overflow),4,10.5,37,Busy,Moderate Queue
+QM-3693,2026-11-10,20:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 1 (Express & UPI),7,8.7,37,Busy,Threshold Breached (>4)
+QM-3694,2026-11-10,20:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 2 (Standard Lane),9,18.9,30,Busy,Threshold Breached (>4)
+QM-3695,2026-11-10,20:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 3 (Bulk & Festive Cart),7,20.6,24,Busy,Threshold Breached (>4)
+QM-3696,2026-11-10,20:30:00,Govardhan Puja (Annakut),November (Kartik),Pre-Winter - Cool & Crisp,cam_03,Counter 4 (Customer Service & Overflow),9,22.6,28,Busy,Threshold Breached (>4)
+QM-3697,2026-11-11,12:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 1 (Express & UPI),5,5.8,34,Busy,Threshold Breached (>4)
+QM-3698,2026-11-11,12:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 2 (Standard Lane),1,2.2,28,Active,Normal Flow
+QM-3699,2026-11-11,12:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,12.1,35,Busy,Moderate Queue
+QM-3700,2026-11-11,12:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),2,5.5,32,Active,Normal Flow
+QM-3701,2026-11-11,18:00:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 1 (Express & UPI),9,10.9,35,Busy,Threshold Breached (>4)
+QM-3702,2026-11-11,18:00:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 2 (Standard Lane),9,19.0,36,Busy,Threshold Breached (>4)
+QM-3703,2026-11-11,18:00:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),7,20.1,38,Busy,Threshold Breached (>4)
+QM-3704,2026-11-11,18:00:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.6,39,Busy,Threshold Breached (>4)
+QM-3705,2026-11-11,20:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 1 (Express & UPI),2,2.4,37,Active,Normal Flow
+QM-3706,2026-11-11,20:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 2 (Standard Lane),4,8.2,37,Busy,Moderate Queue
+QM-3707,2026-11-11,20:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 3 (Bulk & Festive Cart),4,11.7,27,Busy,Moderate Queue
+QM-3708,2026-11-11,20:30:00,Bhai Dooj,November (Kartik),Pre-Winter - Pleasant,cam_03,Counter 4 (Customer Service & Overflow),9,22.5,32,Busy,Threshold Breached (>4)
+QM-3709,2026-11-12,12:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 1 (Express & UPI),2,2.1,39,Active,Normal Flow
+QM-3710,2026-11-12,12:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 2 (Standard Lane),1,2.0,29,Active,Normal Flow
+QM-3711,2026-11-12,12:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 3 (Bulk & Festive Cart),1,3.4,37,Active,Normal Flow
+QM-3712,2026-11-12,12:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 4 (Customer Service & Overflow),5,12.6,25,Busy,Threshold Breached (>4)
+QM-3713,2026-11-12,18:00:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 1 (Express & UPI),7,8.2,32,Busy,Threshold Breached (>4)
+QM-3714,2026-11-12,18:00:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 2 (Standard Lane),9,19.3,30,Busy,Threshold Breached (>4)
+QM-3715,2026-11-12,18:00:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 3 (Bulk & Festive Cart),4,11.3,37,Busy,Moderate Queue
+QM-3716,2026-11-12,18:00:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 4 (Customer Service & Overflow),4,10.3,34,Busy,Moderate Queue
+QM-3717,2026-11-12,20:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 1 (Express & UPI),4,4.7,34,Busy,Moderate Queue
+QM-3718,2026-11-12,20:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 2 (Standard Lane),2,4.7,24,Active,Normal Flow
+QM-3719,2026-11-12,20:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 3 (Bulk & Festive Cart),2,5.9,27,Active,Normal Flow
+QM-3720,2026-11-12,20:30:00,Chhath Puja Prep (Wheat/Ghee Sourcing),November (Kartik),Pre-Winter - Chilly Morning,cam_03,Counter 4 (Customer Service & Overflow),9,22.2,38,Busy,Threshold Breached (>4)
+QM-3721,2026-11-13,12:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 1 (Express & UPI),1,0.9,35,Active,Normal Flow
+QM-3722,2026-11-13,12:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 2 (Standard Lane),1,2.1,38,Active,Normal Flow
+QM-3723,2026-11-13,12:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 3 (Bulk & Festive Cart),2,6.1,28,Active,Normal Flow
+QM-3724,2026-11-13,12:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 4 (Customer Service & Overflow),5,12.7,32,Busy,Threshold Breached (>4)
+QM-3725,2026-11-13,18:00:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 1 (Express & UPI),2,2.4,40,Active,Normal Flow
+QM-3726,2026-11-13,18:00:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 2 (Standard Lane),9,18.9,33,Busy,Threshold Breached (>4)
+QM-3727,2026-11-13,18:00:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 3 (Bulk & Festive Cart),7,20.1,35,Busy,Threshold Breached (>4)
+QM-3728,2026-11-13,18:00:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 4 (Customer Service & Overflow),7,17.6,35,Busy,Threshold Breached (>4)
+QM-3729,2026-11-13,20:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 1 (Express & UPI),4,4.9,30,Busy,Moderate Queue
+QM-3730,2026-11-13,20:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 2 (Standard Lane),4,8.9,29,Busy,Moderate Queue
+QM-3731,2026-11-13,20:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 3 (Bulk & Festive Cart),9,26.1,25,Busy,Threshold Breached (>4)
+QM-3732,2026-11-13,20:30:00,Chhath Puja - Day 1: Nahay Khay,November (Kartik),Pre-Winter - Chilly Morning (13°C),cam_03,Counter 4 (Customer Service & Overflow),9,22.2,33,Busy,Threshold Breached (>4)
+QM-3733,2026-11-14,12:30:00,Chhath Puja - Day 2: Kharna (Today!),November (Kartik),"Pre-Winter - Sunny Day, Cool Night",cam_03,Counter 1 (Express & UPI),2,2.6,26,Active,Normal Flow
+QM-3734,2026-11-14,12:30:00,Chhath Puja - Day 2: Kharna (Today!),November (Kartik),"Pre-Winter - Sunny Day, Cool Night",cam_03,Counter 2 (Standard Lane),5,11.0,31,Busy,Threshold Breached (>4)
+QM-3735,2026-11-14,12:30:00,Chhath Puja - Day 2: Kharna (Today!),November (Kartik),"Pre-Winter - Sunny Day, Cool Night",cam_03,Counter 3 (Bulk & Festive Cart),2,5.5,38,Active,Normal Flow
+QM-3736,2026-11-14,12:30:00,Chhath Puja - Day 2: Kharna (Today!),November (Kartik),"Pre-Winter - Sunny Day, Cool Night",cam_03,Counter 4 (Customer Service & Overflow),4,10.4,33,Busy,Moderate Queue

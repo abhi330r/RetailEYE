@@ -29,6 +29,8 @@ export default function Alerts({
   // Category config
   const categories = [
     { id: 'all', label: 'All Alerts', icon: AlertTriangle },
+    { id: 'security', label: 'Theft & Shoplifting', icon: ShieldAlert },
+    { id: 'hazard', label: 'Floor Hazards', icon: AlertCircle },
     { id: 'inventory', label: 'Inventory', icon: Boxes },
     { id: 'queue', label: 'Queue', icon: Users2 },
     { id: 'occupancy', label: 'Occupancy', icon: Activity },

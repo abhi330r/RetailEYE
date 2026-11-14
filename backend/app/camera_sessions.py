@@ -59,6 +59,47 @@ class CameraVideoSessions:
         for service in self.services.values():
             service.cleanup_expired()
 
+    def load_defaults(self, auto_start=True):
+        defaults_dir = Path(__file__).resolve().parent.parent / "default_videos"
+        if not defaults_dir.exists():
+            return
+        with self.lock:
+            for camera_id, service in self.services.items():
+                matched_video = None
+                # 1. Look in default_videos/<camera_id>/
+                cam_dir = defaults_dir / camera_id
+                if cam_dir.is_dir():
+                    for ext in ("*.mp4", "*.avi", "*.mov"):
+                        files = sorted(cam_dir.glob(ext))
+                        if files:
+                            matched_video = files[0]
+                            break
+                # 2. Look in default_videos/<camera_id>.*
+                if not matched_video:
+                    for ext in (".mp4", ".avi", ".mov"):
+                        cand = defaults_dir / f"{camera_id}{ext}"
+                        if cand.is_file():
+                            matched_video = cand
+                            break
+                # 3. Look in default_videos/camera1.*, camera2.*, camera3.*
+                if not matched_video:
+                    num = camera_id.replace("cam_", "").replace("cam", "").lstrip("0") or "1"
+                    for prefix in (f"camera{num}", f"cam{num}", f"cam_{num}"):
+                        for ext in (".mp4", ".avi", ".mov"):
+                            cand = defaults_dir / f"{prefix}{ext}"
+                            if cand.is_file():
+                                matched_video = cand
+                                break
+                        if matched_video:
+                            break
+
+                if matched_video:
+                    try:
+                        service.load_default(matched_video, auto_start=auto_start)
+                        print(f"[RetailEye] Loaded default video for {camera_id}: {matched_video.name}")
+                    except Exception as e:
+                        print(f"[RetailEye ERROR] Failed to load default video for {camera_id}: {e}")
+
     def stop_all(self):
         with self.lock:
             for service in self.services.values():

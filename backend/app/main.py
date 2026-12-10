@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from app.database import DB_PATH, get_db, init_db
 from app.csv_service import csv_db
+from app.calendar_context import get_realtime_calendar_context
 from app.video_processor import video_processor
 from app.video_session import VideoSessionService
 from app.camera_sessions import CameraVideoSessions, CAMERAS
@@ -307,6 +308,12 @@ def get_analytics(timeframe: str = "today"):
         {"name": "Entrance & Foyer", "visits": 710},
     ]
 
+    cal = get_realtime_calendar_context()
+    target_fest = cal["target_festival_display"]
+    primary_fest = cal["primary_festival"]
+    today_staff = cal["today_staffing"]
+    peak_staff = cal["peak_staffing"]
+
     return {
         "source": "camera_timeseries_database",
         "available": True,
@@ -319,8 +326,13 @@ def get_analytics(timeframe: str = "today"):
         "hourly_footfall": hourly,
         "zone_distribution": zones,
         "ai_recommendation": {
-            "title": "Upcoming Festival Footfall Forecast: Chhath Puja (Nov 15-18)",
-            "message": "Time-series camera data indicates a +185% surge in Aisle 1 (Groceries) and Aisle 3 (Festive Puja) between 4:00 PM - 8:30 PM. Recommended action: Allocate 2 additional floor assistants to Aisle 3 and keep Counter 4 active for express checkout.",
+            "target_festival": target_fest,
+            "counters_needed": today_staff["counters_needed"],
+            "employees_needed": today_staff["employees_needed"],
+            "peak_counters_needed": peak_staff["counters_needed"],
+            "peak_employees_needed": peak_staff["employees_needed"],
+            "title": f"Upcoming Festival Footfall Forecast: {target_fest}",
+            "message": f"On {cal['formatted_date']} ({today_staff['reason']}), {today_staff['counters_needed']} counters and {today_staff['employees_needed']} employees are needed ({today_staff['breakdown']}). Scaling to {peak_staff['counters_needed']} counters and {peak_staff['employees_needed']} employees for {primary_fest['short_name']} ({primary_fest['dates']}) to handle +185% evening aisle surge.",
             "impact": "+24% faster shopper flow",
             "confidence": "96.4%"
         }
@@ -329,6 +341,11 @@ def get_analytics(timeframe: str = "today"):
 # ----------------- Inventory -----------------
 @app.get("/api/inventory")
 def get_inventory():
+    cal = get_realtime_calendar_context()
+    target_fest = cal["target_festival_display"]
+    primary_fest = cal["primary_festival"]
+    live_fest_tag = cal["active_festival_label"]
+
     raw_records = csv_db.read_table("inventory_insights")
     latest_items = {}
     for r in reversed(raw_records):
@@ -348,7 +365,7 @@ def get_inventory():
                 "price": int(r.get("price_inr", 100)),
                 "quantity_sold": int(r.get("quantity_sold", 10)),
                 "revenue": int(r.get("revenue_inr", 1000)),
-                "festival": r.get("festival", "Chhath Puja Prep"),
+                "festival": live_fest_tag,
                 "last_updated": "Just now (Camera 2)",
                 "alert_acknowledged": False,
                 "confidence": "96.8%"
@@ -368,8 +385,9 @@ def get_inventory():
         },
         "items": items_list,
         "ai_recommendation": {
-            "title": "Festive AI Demand Planning: Chhath Puja Preparation",
-            "message": "Historical time-series analysis shows Amul Pure Ghee (1L) and Aashirvaad Atta (10kg) experience a 240% sales acceleration leading up to Sandhya Arghya. Current shelf inventory will deplete within 14 hours. Recommended action: Order +50 units of Amul Ghee and +35 units of Aashirvaad Atta from the central warehouse immediately.",
+            "target_festival": target_fest,
+            "title": f"Festive AI Demand Planning: {target_fest}",
+            "message": f"Historical time-series analysis shows high-velocity staples ({primary_fest['demand_items']}) experience a 240% sales acceleration leading up to {primary_fest['short_name']}. Current shelf inventory will deplete within 14 hours. Recommended action: Order +50 units of priority festive stock from the central warehouse immediately.",
             "urgency": "High",
             "projected_stockout": "Tomorrow by 2:00 PM"
         }
@@ -404,6 +422,12 @@ def get_queue_data():
         {"time": "16:30", "counter_1": 2, "counter_2": 5, "counter_3": 2, "counter_4": 1}
     ]
 
+    cal = get_realtime_calendar_context()
+    target_fest = cal["target_festival_display"]
+    primary_fest = cal["primary_festival"]
+    today_staff = cal["today_staffing"]
+    peak_staff = cal["peak_staffing"]
+
     return {
         "available": True,
         "kpis": {
@@ -416,8 +440,13 @@ def get_queue_data():
         "timeline": timeline,
         "threshold": threshold,
         "ai_recommendation": {
+            "target_festival": target_fest,
+            "counters_needed": today_staff["counters_needed"],
+            "employees_needed": today_staff["employees_needed"],
+            "peak_counters_needed": peak_staff["counters_needed"],
+            "peak_employees_needed": peak_staff["employees_needed"],
             "title": "Queue Bottleneck Mitigation: Counter 2 Exceeding Threshold (>4)",
-            "message": "Standard Lane (Counter 2) has 5 customers with avg wait time of 4.0 min due to high basket sizes during festive prep. Recommended action: Route card/UPI shoppers to Counter 1 and activate automated overflow queue paging.",
+            "message": f"On {cal['formatted_date']} ({today_staff['reason']}), operate {today_staff['counters_needed']} of {today_staff['total_counters']} counters with {today_staff['employees_needed']} employees ({today_staff['breakdown']}). On {primary_fest['dates']} for {primary_fest['short_name']}, open {peak_staff['counters_needed']} counters with {peak_staff['employees_needed']} employees.",
             "expected_saving": "1.8 minutes reduction in wait time"
         }
     }
@@ -438,14 +467,14 @@ def get_ai_recommendations(refresh: bool = False):
             "recommendations": recs
         }
     except Exception as e:
-        logger.error(f"Error fetching AI recommendations: {e}")
-        from .seed_recommendations import FALLBACK_AI_RECOMMENDATIONS
+        from .seed_recommendations import get_fallback_recommendations
+        fallback_recs = get_fallback_recommendations()
         return {
             "success": False,
             "source": "fallback-cache",
             "error": str(e),
-            "count": len(FALLBACK_AI_RECOMMENDATIONS),
-            "recommendations": FALLBACK_AI_RECOMMENDATIONS
+            "count": len(fallback_recs),
+            "recommendations": fallback_recs
         }
 
 @app.get("/api/ai/database-insight")
@@ -464,8 +493,15 @@ def update_ai_settings(payload: AiSettingsRequest):
     return {"success": True, "message": "Gemini API key updated successfully."}
 
 # ----------------- Alerts -----------------
+_LIVE_ALERT_IDS = {"alt_theft_01", "alt_hazard_02", "alt_01", "alt_02", "alt_03", "alt_04"}
+_RESOLVED_LIVE_ALERTS = set()
+
 @app.get("/api/alerts")
 def get_alerts(category: Optional[str] = None, severity: Optional[str] = None, status: Optional[str] = None, search: Optional[str] = None):
+    from datetime import datetime
+    cal = get_realtime_calendar_context()
+    fest_name = cal["primary_festival"]["short_name"]
+    weekday_name = datetime.now().strftime("%A")
     alerts_list = [
         {
             "id": "alt_theft_01",
@@ -495,7 +531,7 @@ def get_alerts(category: Optional[str] = None, severity: Optional[str] = None, s
             "id": "alt_01",
             "category": "inventory",
             "alert_type": "Festive Stock Warning: Amul Pure Ghee",
-            "description": "Amul Pure Ghee (1L) is down to 4 units on Shelf A-1. High pre-Chhath demand detected on Camera 2.",
+            "description": f"Amul Pure Ghee (1L) is down to 4 units on Shelf A-1. High pre-{fest_name} demand detected on Camera 2.",
             "location": "Aisle 1 - Shelf A-1",
             "timestamp": "14:24:10",
             "elapsed": "6 mins ago",
@@ -531,7 +567,7 @@ def get_alerts(category: Optional[str] = None, severity: Optional[str] = None, s
             "id": "alt_04",
             "category": "occupancy",
             "alert_type": "Festive Store Footfall Surge",
-            "description": "Camera 1 & 2 recorded customer occupancy surge (+45% above normal Friday baseline).",
+            "description": f"Camera 1 & 2 recorded customer occupancy surge (+45% above normal {weekday_name} baseline).",
             "location": "Entrance & Aisle 1",
             "timestamp": "13:45:12",
             "elapsed": "45 mins ago",
@@ -540,6 +576,9 @@ def get_alerts(category: Optional[str] = None, severity: Optional[str] = None, s
             "camera_id": "cam_01"
         }
     ]
+    for alert in alerts_list:
+        if alert["id"] in _RESOLVED_LIVE_ALERTS:
+            alert["status"] = "resolved"
     
     if category and category != "all":
         alerts_list = [a for a in alerts_list if a["category"] == category]
@@ -567,9 +606,12 @@ def get_alerts(category: Optional[str] = None, severity: Optional[str] = None, s
 
 @app.post("/api/alerts/{alert_id}/resolve")
 def resolve_alert(alert_id: str):
-    if not query_db("SELECT id FROM alerts WHERE id = ?", (alert_id,), one=True):
+    in_db = query_db("SELECT id FROM alerts WHERE id = ?", (alert_id,), one=True)
+    if not in_db and alert_id not in _LIVE_ALERT_IDS:
         raise HTTPException(status_code=404, detail="Alert not found")
-    execute_db("UPDATE alerts SET status = 'resolved' WHERE id = ?", (alert_id,))
+    if in_db:
+        execute_db("UPDATE alerts SET status = 'resolved' WHERE id = ?", (alert_id,))
+    _RESOLVED_LIVE_ALERTS.add(alert_id)
     return {"success": True, "message": f"Alert {alert_id} marked as resolved."}
 
 # ----------------- Reports -----------------

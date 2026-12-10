@@ -28,7 +28,9 @@ class GeminiAIService:
         self.model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
         self.api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         self._cached_recommendations = None
+        self._cached_recommendations_date = None
         self._cached_db_insight = None
+        self._cached_db_insight_date = None
 
     def is_configured(self) -> bool:
         return bool(self.api_key and not self.api_key.startswith("YOUR_"))
@@ -107,14 +109,21 @@ class GeminiAIService:
         recent_queues = queue_rows[:30] if queue_rows else []
         bottlenecks = [r.get("counter_name") for r in recent_queues if r.get("bottleneck_alert") == "YES"]
 
+        from .calendar_context import get_realtime_calendar_context
+        cal = get_realtime_calendar_context()
+
         return {
-            "current_date": "14 Nov 2026",
-            "current_season": "Pre-Winter (Hemant Ritu)",
-            "upcoming_festivals": [
-                {"name": "Chhath Puja (Nahay Khay & Sandhya Arghya)", "dates": "Nov 15-18, 2026", "demand_items": "Amul Pure Ghee, Aashirvaad Atta, Jaggery, Coconut, Fruits"},
-                {"name": "Tulsi Vivah & Dev Uthani Ekadashi", "dates": "Nov 20-22, 2026", "demand_items": "Sugarcane, Sweets, Puja Samagri, Dry Fruits"},
-                {"name": "Kartik Purnima / Dev Deepawali", "dates": "Nov 24, 2026", "demand_items": "Earthen Diyas, Mustard Oil, Sweets"}
-            ],
+            "current_date": cal["current_date"],
+            "formatted_date": cal["formatted_date"],
+            "current_date_iso": cal["current_date_iso"],
+            "current_season": cal["current_season"],
+            "temp_range": cal["temp_range"],
+            "retail_shift": cal["retail_shift"],
+            "primary_festival": cal["primary_festival"],
+            "target_festival_display": cal["target_festival_display"],
+            "upcoming_festivals": cal["upcoming_festivals"],
+            "today_staffing": cal["today_staffing"],
+            "peak_staffing": cal["peak_staffing"],
             "low_stock_samples": low_stock_items[:5],
             "slow_moving_samples": slow_movers[:5],
             "avg_dwell_mins": round(avg_dwell, 1),
@@ -124,19 +133,23 @@ class GeminiAIService:
 
     def generate_recommendations(self, force_refresh: bool = False) -> List[Dict[str, Any]]:
         """Generate dynamic, intelligent store recommendations using Gemini."""
-        if not force_refresh and self._cached_recommendations:
+        context = self.get_context_summary()
+        today_iso = context["current_date_iso"]
+        if not force_refresh and self._cached_recommendations and self._cached_recommendations_date == today_iso:
             return self._cached_recommendations
 
-        context = self.get_context_summary()
+        primary = context["primary_festival"]
 
         prompt = f"""
 You are the Chief AI Retail Merchandiser and Business Intelligence Engine for a supermarket in Lucknow, India.
 Analyze the following real-time store feed data and generate exactly 5 actionable, high-priority business recommendations for the store owner.
 
 Current Store Data Context:
-- Date: {context['current_date']}
+- Date: {context['current_date']} ({context['formatted_date']})
 - Season / Weather: {context['current_season']}
 - Upcoming Festivals: {json.dumps(context['upcoming_festivals'])}
+- Today's Capacity Requirement: {context['today_staffing']['counters_needed']} of 4 counters, {context['today_staffing']['employees_needed']} employees ({context['today_staffing']['breakdown']}) due to {context['today_staffing']['reason']}
+- Peak Occasion Requirement ({primary['short_name']} on {primary['dates']}): {context['peak_staffing']['counters_needed']} of 4 counters, {context['peak_staffing']['employees_needed']} employees ({context['peak_staffing']['breakdown']})
 - Low Stock Alerts in Store: {json.dumps(context['low_stock_samples'])}
 - Slow Moving Items with Excess Stock: {json.dumps(context['slow_moving_samples'])}
 - Shopper Dwell Time: {context['avg_dwell_mins']} mins
@@ -157,8 +170,11 @@ Return a JSON array containing exactly 5 recommendation objects. Each object MUS
   "summary": "1-2 sentence executive summary with specific numbers",
   "details": {{
     "targetFestival": "Festival or season driving this recommendation",
-    "seasonWeather": "e.g. Pre-Winter (Hemant Ritu)",
+    "seasonWeather": "e.g. Hemant Ritu (Pre-Winter)",
     "cameraSource": "Camera 1, 2, or 3 zone",
+    "countersNeeded": "e.g. 3 of 4 Counters today • 4 of 4 Counters on peak day",
+    "employeesNeeded": "e.g. 7 Employees (3 Cashiers + 3 Floor Staff + 1 Runner)",
+    "occasionSummary": "Explicit sentence stating on which date, due to which occasion, how many counters and employees are needed",
     "currentStock": "Description of current stock or state",
     "burnRate": "Units per hour/day",
     "timeToEmpty": "Hours or days until stockout or expiry",
@@ -178,11 +194,11 @@ Return a JSON array containing exactly 5 recommendation objects. Each object MUS
 }}
 
 Make sure:
-1. One recommendation is an urgent restock for Chhath Puja / Winter items (e.g., Pure Ghee, Whole Wheat Atta, Jaggery).
-2. One recommendation is a clearance discount on perishable post-Diwali sweets (e.g., Kaju Katli / Soan Papdi) calculating exact CP, MRP, discount %, and dead stock loss prevention.
-3. One recommendation is checkout counter & queue optimization to alleviate Counter 2/3 bottlenecks during evening rush.
-4. One recommendation is staffing allocation for the high-density grocery/snack aisle.
-5. All currency values must be in Indian Rupees (₹).
+1. One recommendation is an urgent restock tailored to the next upcoming festival ({primary['name']} on {primary['dates']}) and {context['current_season']} demand ({primary['demand_items']}).
+2. One recommendation is a clearance discount on slow-moving / perishable items (e.g., Kaju Katli / Soan Papdi) calculating exact CP, MRP, discount %, and dead stock loss prevention, with expiry dates relative to {context['current_date']}.
+3. One recommendation is checkout counter & queue optimization stating the exact number of counters and employees needed on {context['formatted_date']} and on {primary['dates']} ({primary['short_name']}).
+4. One recommendation is staffing allocation explicitly specifying the exact number of employees and counters needed due to {primary['name']} ({primary['dates']}).
+5. All currency values must be in Indian Rupees (₹), and all dates/festivals must strictly match {context['current_date']} and the upcoming festivals listed above (do NOT reference past dates or wrong months).
 """
 
         try:
@@ -192,44 +208,61 @@ Make sure:
                 data = data["recommendations"]
             if isinstance(data, list) and len(data) > 0:
                 self._cached_recommendations = data
+                self._cached_recommendations_date = today_iso
                 return data
         except Exception as e:
             logger.error(f"Failed to generate recommendations from Gemini: {e}")
-            if self._cached_recommendations:
+            if self._cached_recommendations and self._cached_recommendations_date == today_iso:
                 return self._cached_recommendations
 
-        # Fallback to initial structured data if API temporarily unavailable
-        from .seed_recommendations import FALLBACK_AI_RECOMMENDATIONS
-        return FALLBACK_AI_RECOMMENDATIONS
+        # Fallback to real-time date-aware structured data if API temporarily unavailable
+        from .seed_recommendations import get_fallback_recommendations
+        return get_fallback_recommendations()
 
     def generate_database_time_series_insight(self) -> Dict[str, Any]:
         """Generate a dynamic time-series ML insight narrative for the Database banner."""
         context = self.get_context_summary()
+        today_iso = context["current_date_iso"]
+        if self._cached_db_insight and self._cached_db_insight_date == today_iso:
+            return self._cached_db_insight
+
+        target_fest = context["target_festival_display"]
+        primary = context["primary_festival"]
+        fallback_banner = (
+            f"By analyzing the Date, Time, and Festival columns across these camera tables as of {context['current_date']}, "
+            f"our machine learning pipeline forecasts a surge ahead of {target_fest} for {primary['demand_items']}, "
+            f"alongside peak evening checkout lines exceeding 4 shoppers. Restock recommendations and cashier allocations "
+            f"have been automatically fed into your Shopper Analytics, Inventory Insights, and Queue Monitoring dashboards."
+        )
+
         prompt = f"""
 You are the AI Time-Series Forecaster for RetailEye.
 Write a concise, high-impact 2-sentence machine learning insight banner for the top of the Database page.
 Context:
 - Current Date: {context['current_date']}
-- Upcoming Festival: Chhath Puja (Nov 15-18)
+- Current Season: {context['current_season']}
+- Upcoming Festival: {target_fest}
+- High-Demand Items: {primary['demand_items']}
 - Analyzed Cameras: Camera 1, 2, and 3
 - Data ingested: Date, Time, Festival, Product, Quantity Sold, Queue Length
 
 Return JSON with keys:
 {{
-  "upcoming_festival": "Chhath Puja (Nov 15–18)",
-  "banner_text": "By analyzing the Date, Time, and Festival columns across these camera tables, our machine learning pipeline detected a historical 240% demand surge for Amul Pure Ghee (1L) and Aashirvaad Atta (10kg) during festive periods, alongside peak evening checkout lines exceeding 4 shoppers. Restock recommendations and cashier allocations have been automatically fed into your Shopper Analytics, Inventory Insights, and Queue Monitoring dashboards."
+  "upcoming_festival": "{target_fest}",
+  "banner_text": "{fallback_banner}"
 }}
 """
         try:
             resp = self._call_gemini(prompt)
             data = json.loads(resp)
             self._cached_db_insight = data
+            self._cached_db_insight_date = today_iso
             return data
         except Exception as e:
             logger.error(f"Database insight generation failed: {e}")
             return {
-                "upcoming_festival": "Chhath Puja (Nov 15–18)",
-                "banner_text": "By analyzing the Date, Time, and Festival columns across these camera tables, our machine learning pipeline detected a historical 240% demand surge for Amul Pure Ghee (1L) and Aashirvaad Atta (10kg) during festive periods, alongside peak evening checkout lines exceeding 4 shoppers. Restock recommendations and cashier allocations have been automatically fed into your Shopper Analytics, Inventory Insights, and Queue Monitoring dashboards."
+                "upcoming_festival": target_fest,
+                "banner_text": fallback_banner
             }
 
 gemini_ai = GeminiAIService()

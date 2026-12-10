@@ -14,7 +14,7 @@ import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 import AiRecommendationsModal from './components/recommendations/AiRecommendationsModal';
 import IncidentAlertBanner from './components/common/IncidentAlertBanner';
-import { INITIAL_AI_RECOMMENDATIONS } from './data/aiRecommendationsData';
+import { buildDynamicAiRecommendations } from './data/aiRecommendationsData';
 
 import { RetailEyeAPI } from './services/api';
 import { videoApi } from './services/videoApi';
@@ -84,7 +84,7 @@ export default function App() {
 
   // AI Business Recommendations Hub State
   const [showAiModal, setShowAiModal] = useState(false);
-  const [aiRecommendations, setAiRecommendations] = useState(INITIAL_AI_RECOMMENDATIONS);
+  const [aiRecommendations, setAiRecommendations] = useState(() => buildDynamicAiRecommendations());
   const [isRefreshingAi, setIsRefreshingAi] = useState(false);
 
   const fetchDynamicAiRecommendations = async (refresh = false) => {
@@ -93,9 +93,12 @@ export default function App() {
       const res = await RetailEyeAPI.getAiRecommendations(refresh);
       if (res && res.recommendations && res.recommendations.length > 0) {
         setAiRecommendations(res.recommendations);
+      } else {
+        setAiRecommendations(buildDynamicAiRecommendations());
       }
     } catch (err) {
-      console.warn("Using fallback recommendations:", err);
+      console.warn("Using real-time fallback recommendations:", err);
+      setAiRecommendations(buildDynamicAiRecommendations());
     } finally {
       setIsRefreshingAi(false);
     }

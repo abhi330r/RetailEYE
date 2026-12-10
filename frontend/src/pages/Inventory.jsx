@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Boxes,
   PackageMinus,
@@ -17,19 +17,20 @@ import {
   TrendingUp,
   ShoppingCart
 } from 'lucide-react';
+import { getRealtimeCalendarSnapshot } from '../services/indianCalendarEngine';
 
 import KpiCard from '../components/common/KpiCard';
 import ShelfVisualizer from '../components/common/ShelfVisualizer';
 
-const DEFAULT_INDIAN_ITEMS = [
-  { id: "inv_01", product_name: "Amul Pure Ghee (1L)", category: "Dairy & Festive", zone: "Aisle 1", shelf: "Shelf Tier 1 (Eye-Level)", status: "low_stock", detected_count: 4, expected_count: 25, price: 650, festival: "Chhath Puja Prep", last_updated: "2 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_02", product_name: "Aashirvaad Shudh Chakki Atta (10kg)", category: "Staples & Groceries", zone: "Aisle 1", shelf: "Shelf Tier 2 (Middle)", status: "low_stock", detected_count: 6, expected_count: 30, price: 420, festival: "Chhath Puja Prep", last_updated: "5 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_03", product_name: "India Gate Feast Basmati Rice (5kg)", category: "Staples & Groceries", zone: "Aisle 1", shelf: "Shelf Tier 3 (Bottom)", status: "normal", detected_count: 22, expected_count: 25, price: 495, festival: "Chhath Puja Prep", last_updated: "8 mins ago (Cam 2)", alert_acknowledged: false },
+const buildDefaultIndianItems = (festLabel, rituLabel) => [
+  { id: "inv_01", product_name: "Amul Pure Ghee (1L)", category: "Dairy & Festive", zone: "Aisle 1", shelf: "Shelf Tier 1 (Eye-Level)", status: "low_stock", detected_count: 4, expected_count: 25, price: 650, festival: festLabel, last_updated: "2 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_02", product_name: "Aashirvaad Shudh Chakki Atta (10kg)", category: "Staples & Groceries", zone: "Aisle 1", shelf: "Shelf Tier 2 (Middle)", status: "low_stock", detected_count: 6, expected_count: 30, price: 420, festival: festLabel, last_updated: "5 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_03", product_name: "India Gate Feast Basmati Rice (5kg)", category: "Staples & Groceries", zone: "Aisle 1", shelf: "Shelf Tier 3 (Bottom)", status: "normal", detected_count: 22, expected_count: 25, price: 495, festival: festLabel, last_updated: "8 mins ago (Cam 2)", alert_acknowledged: false },
   { id: "inv_04", product_name: "Tata Salt Iodized (1kg)", category: "Staples & Groceries", zone: "Aisle 1", shelf: "Shelf Tier 1 (Top)", status: "normal", detected_count: 38, expected_count: 40, price: 28, festival: "Regular Demand", last_updated: "10 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_05", product_name: "Fortune Sunlite Sunflower Oil (1L)", category: "Cooking Oil", zone: "Aisle 2", shelf: "Shelf Tier 2 (Middle)", status: "normal", detected_count: 18, expected_count: 20, price: 145, festival: "Chhath Puja Prep", last_updated: "12 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_06", product_name: "Haldiram's Kaju Katli (500g)", category: "Sweets & Festive", zone: "Aisle 3", shelf: "Front Display Tier 1", status: "out_of_stock", detected_count: 1, expected_count: 20, price: 480, festival: "Post-Diwali Rush", last_updated: "15 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_07", product_name: "Cadbury Celebrations Gift Pack (450g)", category: "Confectionery & Gifts", zone: "Aisle 3", shelf: "Front Display Tier 2", status: "normal", detected_count: 16, expected_count: 20, price: 350, festival: "Diwali & Bhai Dooj", last_updated: "18 mins ago (Cam 2)", alert_acknowledged: false },
-  { id: "inv_08", product_name: "Brass Puja Diya & Camphor Set", category: "Puja Essentials", zone: "Aisle 3", shelf: "Shelf Tier 1 (Top)", status: "low_stock", detected_count: 3, expected_count: 15, price: 220, festival: "Chhath Puja Prep", last_updated: "22 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_05", product_name: "Fortune Sunlite Sunflower Oil (1L)", category: "Cooking Oil", zone: "Aisle 2", shelf: "Shelf Tier 2 (Middle)", status: "normal", detected_count: 18, expected_count: 20, price: 145, festival: festLabel, last_updated: "12 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_06", product_name: "Haldiram's Kaju Katli (500g)", category: "Sweets & Festive", zone: "Aisle 3", shelf: "Front Display Tier 1", status: "out_of_stock", detected_count: 1, expected_count: 20, price: 480, festival: festLabel, last_updated: "15 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_07", product_name: "Cadbury Celebrations Gift Pack (450g)", category: "Confectionery & Gifts", zone: "Aisle 3", shelf: "Front Display Tier 2", status: "normal", detected_count: 16, expected_count: 20, price: 350, festival: rituLabel, last_updated: "18 mins ago (Cam 2)", alert_acknowledged: false },
+  { id: "inv_08", product_name: "Brass Puja Diya & Camphor Set", category: "Puja Essentials", zone: "Aisle 3", shelf: "Shelf Tier 1 (Top)", status: "low_stock", detected_count: 3, expected_count: 15, price: 220, festival: festLabel, last_updated: "22 mins ago (Cam 2)", alert_acknowledged: false },
   { id: "inv_09", product_name: "Maggi 2-Minute Masala Noodles (Pack of 12)", category: "Instant Foods", zone: "Aisle 2", shelf: "Shelf Tier 2 (Middle)", status: "normal", detected_count: 24, expected_count: 25, price: 168, festival: "Regular Demand", last_updated: "25 mins ago (Cam 2)", alert_acknowledged: false },
 ];
 
@@ -38,8 +39,18 @@ export default function Inventory({ inventoryData, onAcknowledgeAlert, onNavigat
   const [statusFilter, setStatusFilter] = useState('all');
   const [acknowledgedItems, setAcknowledgedItems] = useState(new Set());
   const [viewProductModal, setViewProductModal] = useState(null);
+  const calendar = useMemo(() => getRealtimeCalendarSnapshot(), []);
+  const activeFest = calendar.todayFestival || calendar.nextFestival;
+  const activeFestTag = `${activeFest.shortName} Prep`;
+  const aiRec = inventoryData?.ai_recommendation;
+  const targetFestLabel = aiRec?.target_festival
+    || `${activeFest.shortName} (${activeFest.shortDateLabel})`;
+  const defaultItems = useMemo(
+    () => buildDefaultIndianItems(activeFestTag, calendar.ritu.name),
+    [activeFestTag, calendar.ritu.name]
+  );
 
-  const rawItems = (inventoryData?.items && inventoryData.items.length > 0) ? inventoryData.items : DEFAULT_INDIAN_ITEMS;
+  const rawItems = (inventoryData?.items && inventoryData.items.length > 0) ? inventoryData.items : defaultItems;
 
   const lowCount = rawItems.filter(i => i.status === 'low_stock').length;
   const outCount = rawItems.filter(i => i.status === 'out_of_stock').length;
@@ -95,21 +106,21 @@ export default function Inventory({ inventoryData, onAcknowledgeAlert, onNavigat
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-400/20">
                   AI Festive Demand Forecasting & Restock Alert
                 </span>
-                <span className="text-xs text-slate-300">Target Festival: Chhath Puja (Nov 15-18)</span>
+                <span className="text-xs text-slate-300">Target Festival: {targetFestLabel}</span>
               </div>
               <span className="text-xs font-mono font-bold text-amber-400 bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded">
                 High Priority Order
               </span>
             </div>
             <p className="text-sm text-slate-200 mt-2 leading-relaxed">
-              <strong>Camera Time-Series Analysis:</strong> Correlating historical inventory depletion across previous festival cycles (Diwali & Navratri), our predictive model forecasts a <strong>240% surge</strong> in <em>Amul Pure Ghee (1L)</em> and <em>Aashirvaad Shudh Chakki Atta (10kg)</em>. Current shelf stock will deplete within 14 hours.
+              <strong>Camera Time-Series Analysis:</strong> {aiRec?.message || `Correlating historical inventory depletion across festival cycles and ${calendar.ritu.name}, our predictive model forecasts a 240% demand surge ahead of ${targetFestLabel} for ${activeFest.retailDemand.split(',').slice(0, 3).join(', ')}. Current shelf stock on priority items will deplete within 14 hours.`}
             </p>
             <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-300 flex-wrap">
               <span className="flex items-center gap-1.5 text-amber-300">
-                <ShoppingCart className="w-4 h-4" /> Recommended Action: Order +50 units of Amul Ghee & +35 bags of Atta
+                <ShoppingCart className="w-4 h-4" /> {activeFest.aiAction}
               </span>
               <span className="flex items-center gap-1.5 text-emerald-300">
-                <CheckCircle2 className="w-4 h-4" /> Projected Stockout: Prevented before tomorrow 2:00 PM
+                <CheckCircle2 className="w-4 h-4" /> Projected Stockout: {aiRec?.projected_stockout || 'Prevented before tomorrow 2:00 PM'}
               </span>
             </div>
           </div>

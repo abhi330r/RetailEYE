@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { RetailEyeAPI } from '../services/api';
+import { addDays, toLocalDateKey } from '../services/indianCalendarEngine';
 import {
   FileSpreadsheet,
   Download,
@@ -42,8 +43,8 @@ export default function Reports({ reportsData }) {
     refresh();
     return () => { active = false; clearTimeout(timer); };
   }, [dateFilter]);
-  const [customStart, setCustomStart] = useState('2026-09-24');
-  const [customEnd, setCustomEnd] = useState('2026-10-01');
+  const [customStart, setCustomStart] = useState(() => toLocalDateKey(addDays(new Date(), -7)));
+  const [customEnd, setCustomEnd] = useState(() => toLocalDateKey(new Date()));
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedTimestamp, setGeneratedTimestamp] = useState(() => new Date().toLocaleString());
 

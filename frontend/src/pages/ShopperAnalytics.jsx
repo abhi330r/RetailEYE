@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Footprints,
   Users,
@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Sparkles
 } from 'lucide-react';
+import { getRealtimeCalendarSnapshot } from '../services/indianCalendarEngine';
 import {
   AreaChart,
   Area,
@@ -32,6 +33,19 @@ import StoreHeatmap from '../components/common/StoreHeatmap';
 
 export default function ShopperAnalytics({ analyticsData }) {
   const [timeframe, setTimeframe] = useState('today');
+  const calendar = useMemo(() => getRealtimeCalendarSnapshot(), []);
+  const activeFest = calendar.todayFestival || calendar.nextFestival;
+  const aiRec = analyticsData?.ai_recommendation;
+  const targetFestLabel = aiRec?.target_festival
+    || `${activeFest.shortName} (${activeFest.shortDateLabel})`;
+  const countersNeeded = aiRec?.counters_needed ?? calendar.todayOperations.countersNeeded;
+  const employeesNeeded = aiRec?.employees_needed ?? calendar.todayOperations.employeesNeeded;
+  const peakCounters = activeFest.operationalPlan.countersNeeded;
+  const peakEmployees = activeFest.operationalPlan.employeesNeeded;
+  const bannerMessage = aiRec?.message
+    || `Analysis of the camera footfall time-series indicates a +185% surge in Aisle 1 (Groceries & Staples) and Aisle 3 (Festive & Gifts) between 4:00 PM and 8:30 PM ahead of ${activeFest.shortName}. On ${calendar.formattedDate}, operate ${countersNeeded} counters with ${employeesNeeded} employees (scaling to ${peakCounters} counters & ${peakEmployees} employees on ${activeFest.shortDateLabel}).`;
+  const bannerConfidence = aiRec?.confidence || '96.4%';
+  const bannerImpact = aiRec?.impact || '+24% faster shopper flow';
 
   const kpis = analyticsData?.kpis || {
     total_footfall: 1482,
@@ -105,21 +119,21 @@ export default function ShopperAnalytics({ analyticsData }) {
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-400/20">
                   AI Time-Series Footfall Forecast
                 </span>
-                <span className="text-xs text-slate-300">Target Festival: Chhath Puja (Nov 15-18)</span>
+                <span className="text-xs text-slate-300">Target Festival: {targetFestLabel}</span>
               </div>
               <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded">
-                96.4% Model Confidence
+                {bannerConfidence} Model Confidence
               </span>
             </div>
             <p className="text-sm text-slate-200 mt-2 leading-relaxed">
-              <strong>Camera Time-Series Finding:</strong> Analysis of the 30-day footfall database (correlating Date, Time, and Festival columns) indicates a <strong>+185% surge</strong> in <em>Aisle 1 (Groceries & Staples)</em> and <em>Aisle 3 (Puja Essentials)</em> between <strong>4:00 PM and 8:30 PM</strong> as families purchase festive preparation items.
+              <strong>Camera Time-Series Finding:</strong> {bannerMessage}
             </p>
             <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-300 flex-wrap">
               <span className="flex items-center gap-1.5 text-amber-300">
-                <TrendingUp className="w-4 h-4" /> Recommended Action: Deploy 2 extra floor assistants to Aisle 3
+                <TrendingUp className="w-4 h-4" /> Staffing Plan ({calendar.formattedDate}): {countersNeeded} of 4 Counters &amp; {employeesNeeded} Employees ({peakCounters} Counters / {peakEmployees} Employees on {activeFest.shortDateLabel})
               </span>
               <span className="flex items-center gap-1.5 text-blue-300">
-                <ShieldCheck className="w-4 h-4" /> Expected Impact: +24% faster shopper flow
+                <ShieldCheck className="w-4 h-4" /> Expected Impact: {bannerImpact}
               </span>
             </div>
           </div>

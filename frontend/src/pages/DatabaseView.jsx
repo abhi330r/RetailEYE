@@ -28,8 +28,15 @@ import {
 import { DATABASE_SCHEMAS, FESTIVALS_LIST, exportToCSV } from '../services/csvDatabase';
 import { INITIAL_SHOPPER_RECORDS, INITIAL_INVENTORY_RECORDS, INITIAL_QUEUE_RECORDS } from '../data/databaseData';
 import { RetailEyeAPI } from '../services/api';
+import { getRealtimeCalendarSnapshot } from '../services/indianCalendarEngine';
 
 export default function DatabaseView({ onNavigateToCalendar }) {
+  const initialCalendar = useMemo(() => getRealtimeCalendarSnapshot(), []);
+  const activeFest = initialCalendar.todayFestival || initialCalendar.nextFestival;
+  const activeFestBanner = initialCalendar.todayFestival
+    ? `Today: ${initialCalendar.todayFestival.shortName} (${initialCalendar.todayFestival.shortDateLabel}) • Next: ${initialCalendar.nextFestival.shortName} (${initialCalendar.nextFestival.shortDateLabel})`
+    : `Today: ${initialCalendar.formattedDate} • Upcoming: ${initialCalendar.nextFestival.shortName} (${initialCalendar.nextFestival.relativeLabel}, ${initialCalendar.nextFestival.shortDateLabel})`;
+
   const [activeTable, setActiveTable] = useState('inventory_insights');
   // Immediately initialize with full 60-day Indian festival datasets (NEVER 0 rows!)
   const [tableData, setTableData] = useState({
@@ -46,8 +53,8 @@ export default function DatabaseView({ onNavigateToCalendar }) {
 
   // Dynamic Gemini AI Time-Series Insight
   const [aiInsight, setAiInsight] = useState({
-    upcoming_festival: "Today: Chhath Puja - Kharna (Nov 14) • Upcoming: Sandhya Arghya (Tomorrow, Nov 15)",
-    banner_text: "By analyzing 60 days of camera time series correlating Date, Time, Festival, and Weather (from Ganesh Chaturthi, Navratri, Dussehra, Karwa Chauth to Diwali and Chhath Puja), our model detected that Amul Pure Ghee (1L) and Aashirvaad Shudh Chakki Atta (10kg) experience a 240% sales acceleration leading up to tomorrow's Sandhya Arghya sunset offering. Live customer purchases are continuously updating shelf inventory in real time below."
+    upcoming_festival: activeFestBanner,
+    banner_text: `By analyzing camera time series correlating Date, Time, Festival, and ${initialCalendar.ritu.name} weather, our model forecasts strong demand ahead of ${activeFest.shortName} (${activeFest.shortDateLabel}) for ${activeFest.retailDemand.split(',').slice(0, 2).join(' and ')}. Live customer purchases are continuously updating shelf inventory in real time below.`
   });
 
   useEffect(() => {
@@ -60,15 +67,15 @@ export default function DatabaseView({ onNavigateToCalendar }) {
 
   // Live streaming simulator states
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
-  const [latestPurchaseToast, setLatestPurchaseToast] = useState({
-    time: "14:48:10",
+  const [latestPurchaseToast, setLatestPurchaseToast] = useState(() => ({
+    time: new Date().toTimeString().split(' ')[0],
     customer: "Shopper #4208",
     items: "2x Amul Pure Ghee (1L) + 1x Jaggery/Gud (1kg)",
     totalInr: 1395,
-    festival: "Chhath Puja - Kharna (Today!)",
+    festival: `${activeFest.shortName} Prep`,
     counter: "Counter 1 (Express/UPI)",
     shelfUpdate: "Shelf A-1 stock: 4 ➔ 2 units"
-  });
+  }));
 
   // Background fetch to sync with backend if running
   useEffect(() => {
@@ -99,19 +106,24 @@ export default function DatabaseView({ onNavigateToCalendar }) {
   // Customer purchase simulation trigger
   const executeSimulatedPurchase = () => {
     const now = new Date();
+    const cal = getRealtimeCalendarSnapshot(now);
+    const currentFestLabel = cal.todayFestival
+      ? `${cal.todayFestival.shortName} (Today)`
+      : `Pre-${cal.nextFestival.shortName} Prep`;
+    const currentMonthLabel = `${now.toLocaleDateString('en-IN', { month: 'long' })} (${cal.panchang.lunarMonth})`;
     const timeStr = now.toTimeString().split(' ')[0];
-    const dateStr = "2026-11-14";
+    const dateStr = cal.todayIso;
     const customerId = `Shopper #${Math.floor(1000 + Math.random() * 9000)}`;
 
     const candidateProducts = [
-      { name: "Amul Pure Ghee (1L)", price: 650, shelf: "Shelf A-1", cat: "Dairy & Festive", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
-      { name: "Aashirvaad Shudh Chakki Atta (10kg)", price: 420, shelf: "Shelf A-2", cat: "Staples & Groceries", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
-      { name: "Haldiram's Kaju Katli (500g)", price: 480, shelf: "Shelf B-2", cat: "Sweets & Festive", festival: "Post-Diwali Milan" },
-      { name: "Organic Jaggery / Sugarcane Gud (1kg)", price: 95, shelf: "Shelf A-4", cat: "Puja & Sweeteners", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
-      { name: "Cadbury Celebrations Rich Dry Fruit Gift Pack", price: 350, shelf: "Shelf B-4", cat: "Confectionery & Gifts", festival: "Bhai Dooj" },
-      { name: "Brass Puja Diya & Camphor Set (Pack of 4)", price: 220, shelf: "Shelf D-2", cat: "Puja Essentials", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
-      { name: "India Gate Feast Basmati Rice (5kg)", price: 495, shelf: "Shelf A-3", cat: "Staples & Groceries", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
-      { name: "Fortune Sunlite Sunflower Oil (1L)", price: 145, shelf: "Shelf B-1", cat: "Cooking Oil", festival: "Chhath Puja - Day 2: Kharna (Today!)" },
+      { name: "Amul Pure Ghee (1L)", price: 650, shelf: "Shelf A-1", cat: "Dairy & Festive", festival: currentFestLabel },
+      { name: "Aashirvaad Shudh Chakki Atta (10kg)", price: 420, shelf: "Shelf A-2", cat: "Staples & Groceries", festival: currentFestLabel },
+      { name: "Haldiram's Kaju Katli (500g)", price: 480, shelf: "Shelf B-2", cat: "Sweets & Festive", festival: currentFestLabel },
+      { name: "Organic Jaggery / Sugarcane Gud (1kg)", price: 95, shelf: "Shelf A-4", cat: "Puja & Sweeteners", festival: currentFestLabel },
+      { name: "Cadbury Celebrations Rich Dry Fruit Gift Pack", price: 350, shelf: "Shelf B-4", cat: "Confectionery & Gifts", festival: currentFestLabel },
+      { name: "Brass Puja Diya & Camphor Set (Pack of 4)", price: 220, shelf: "Shelf D-2", cat: "Puja Essentials", festival: currentFestLabel },
+      { name: "India Gate Feast Basmati Rice (5kg)", price: 495, shelf: "Shelf A-3", cat: "Staples & Groceries", festival: currentFestLabel },
+      { name: "Fortune Sunlite Sunflower Oil (1L)", price: 145, shelf: "Shelf B-1", cat: "Cooking Oil", festival: currentFestLabel },
     ];
 
     // Pick 1 or 2 products
@@ -141,8 +153,8 @@ export default function DatabaseView({ onNavigateToCalendar }) {
         date: dateStr,
         time: timeStr,
         festival: prod1.festival,
-        month: "November (Kartik)",
-        weather: "Pre-Winter (Hemant Ritu) - Sunny Day",
+        month: currentMonthLabel,
+        weather: cal.ritu.weather,
         camera_id: "cam_02",
         shelf_id: prod1.shelf,
         product_name: prod1.name,
@@ -161,9 +173,9 @@ export default function DatabaseView({ onNavigateToCalendar }) {
         date: dateStr,
         time: timeStr,
         festival: prod1.festival,
-        month: "November (Kartik)",
-        weather: "Pre-Winter - Pleasant 22°C",
-        temperature: "22°C",
+        month: currentMonthLabel,
+        weather: cal.ritu.weather,
+        temperature: cal.ritu.tempRange,
         camera_id: "cam_02",
         zone: prod1.shelf.includes('A') ? "Aisle 1 - Groceries & Staples" : "Aisle 3 - Puja & Festive Gifts",
         people_detected: Math.floor(Math.random() * 15) + 25,
@@ -179,8 +191,8 @@ export default function DatabaseView({ onNavigateToCalendar }) {
         date: dateStr,
         time: timeStr,
         festival: prod1.festival,
-        month: "November (Kartik)",
-        weather: "Pre-Winter - 22°C",
+        month: currentMonthLabel,
+        weather: cal.ritu.weather,
         camera_id: "cam_03",
         counter_name: chosenCounter,
         people_in_queue: Math.floor(Math.random() * 3) + 2,
@@ -297,6 +309,12 @@ export default function DatabaseView({ onNavigateToCalendar }) {
     }
     if (name.includes('ganesh') || name.includes('ganeshotsav')) {
       return <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-yellow-100 text-yellow-900 border border-yellow-300">🐘 {festName}</span>;
+    }
+    if (name.includes('vivah') || name.includes('gita') || name.includes('purnima') || name.includes('sankranti')) {
+      return <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-100 text-orange-900 border border-orange-300">🪔 {festName}</span>;
+    }
+    if (name.includes('christmas') || name.includes('new year')) {
+      return <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">🎄 {festName}</span>;
     }
     if (name.includes('navratri') || name.includes('dussehra')) {
       return <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">✨ {festName}</span>;

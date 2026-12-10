@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Users2,
   Clock,
@@ -12,6 +12,7 @@ import {
   Zap,
   Info
 } from 'lucide-react';
+import { getRealtimeCalendarSnapshot } from '../services/indianCalendarEngine';
 import {
   LineChart,
   Line,
@@ -29,6 +30,15 @@ import CameraFeedCanvas from '../components/common/CameraFeedCanvas';
 
 export default function QueueAnalysis({ queueData }) {
   const thresholdLimit = queueData?.threshold ?? 4;
+  const calendar = useMemo(() => getRealtimeCalendarSnapshot(), []);
+  const activeFest = calendar.todayFestival || calendar.nextFestival;
+  const aiRec = queueData?.ai_recommendation;
+  const targetFestLabel = aiRec?.target_festival
+    || `${activeFest.shortName} (${activeFest.shortDateLabel})`;
+  const countersNeeded = aiRec?.counters_needed ?? calendar.todayOperations.countersNeeded;
+  const employeesNeeded = aiRec?.employees_needed ?? calendar.todayOperations.employeesNeeded;
+  const peakCounters = activeFest.operationalPlan.countersNeeded;
+  const peakEmployees = activeFest.operationalPlan.employeesNeeded;
 
   const kpis = queueData?.kpis || {
     total_in_queue: 5,
@@ -86,21 +96,21 @@ export default function QueueAnalysis({ queueData }) {
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-400/20">
                   AI Festive Bottleneck & Cashier Flow Forecast
                 </span>
-                <span className="text-xs text-slate-300">Target Festival: Chhath Puja (Nov 15-18)</span>
+                <span className="text-xs text-slate-300">Target Festival: {targetFestLabel}</span>
               </div>
               <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded">
                 -1.8m Wait Reduction
               </span>
             </div>
             <p className="text-sm text-slate-200 mt-2 leading-relaxed">
-              <strong>Camera Time-Series Analysis:</strong> During festival rush hours (5:30 PM - 8:30 PM), large shopping basket sizes cause <em>Counter 2 (Standard Lane)</em> queues to breach the 4-person threshold, averaging <strong>6.2 minutes wait time</strong>. 
+              <strong>Camera Time-Series Analysis:</strong> {aiRec?.message || `Ahead of ${targetFestLabel} (${calendar.ritu.name}), evening rush hours (5:30 PM - 8:30 PM) with larger shopping baskets cause Counter 2 (Standard Lane) queues to breach the ${thresholdLimit}-person threshold, averaging 6.2 minutes wait time.`}
             </p>
             <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-300 flex-wrap">
               <span className="flex items-center gap-1.5 text-amber-300">
-                <Zap className="w-4 h-4" /> Recommended Action: Convert Counter 4 to Express/UPI Only from 5:30 PM
+                <Zap className="w-4 h-4" /> Recommended Action ({calendar.formattedDate}): Keep {countersNeeded} of 4 Counters &amp; {employeesNeeded} Employees active (Scale to {peakCounters} Counters &amp; {peakEmployees} Employees on {activeFest.shortDateLabel})
               </span>
               <span className="flex items-center gap-1.5 text-blue-300">
-                <CheckCircle2 className="w-4 h-4" /> Expected Impact: Average queue wait drops to under 2.5 minutes
+                <CheckCircle2 className="w-4 h-4" /> Expected Impact: {aiRec?.expected_saving || 'Average queue wait drops to under 2.5 minutes'}
               </span>
             </div>
           </div>

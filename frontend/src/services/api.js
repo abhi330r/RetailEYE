@@ -6,6 +6,7 @@ import {
   INITIAL_ALERTS,
   INITIAL_SETTINGS
 } from './mockData';
+import { getRealtimeCalendarSnapshot } from './indianCalendarEngine';
 
 const BASE_URL = '/api';
 
@@ -253,9 +254,11 @@ export const RetailEyeAPI = {
   },
 
   async getAiDatabaseInsight() {
+    const cal = getRealtimeCalendarSnapshot();
+    const active = cal.todayFestival || cal.nextFestival;
     return safeFetch('/ai/database-insight', {
-      upcoming_festival: 'Chhath Puja (Nov 15–18)',
-      banner_text: 'By analyzing the Date, Time, and Festival columns across these camera tables, our machine learning pipeline detected a historical 240% demand surge for Amul Pure Ghee (1L) and Aashirvaad Atta (10kg) during festive periods, alongside peak evening checkout lines exceeding 4 shoppers. Restock recommendations and cashier allocations have been automatically fed into your Shopper Analytics, Inventory Insights, and Queue Monitoring dashboards.'
+      upcoming_festival: `${active.shortName} (${active.shortDateLabel})`,
+      banner_text: `By analyzing the Date, Time, and Festival columns across these camera tables for ${cal.formattedDate}, our machine learning pipeline forecasts elevated demand ahead of ${active.shortName} (${active.shortDateLabel}) alongside peak evening checkout lines exceeding 4 shoppers. Restock recommendations and cashier allocations have been automatically fed into your Shopper Analytics, Inventory Insights, and Queue Monitoring dashboards.`
     });
   }
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Sparkles,
   X,
@@ -23,6 +23,7 @@ import {
   Layers,
   RotateCcw
 } from 'lucide-react';
+import { getRealtimeCalendarSnapshot } from '../../services/indianCalendarEngine';
 
 export default function AiRecommendationsModal({ 
   isOpen, 
@@ -36,23 +37,24 @@ export default function AiRecommendationsModal({
 }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [activeDetailRec, setActiveDetailRec] = useState(null);
+  const calendar = useMemo(() => getRealtimeCalendarSnapshot(), [isOpen]);
+  const primaryFest = calendar.todayFestival || calendar.nextFestival;
+  const secondaryFest = calendar.todayFestival ? calendar.nextFestival : calendar.secondFestival;
 
   if (!isOpen) return null;
 
   const categories = [
-    { id: 'all', label: 'All Recommendations' },
-    { id: 'inventory_restock', label: 'Stock Sourcing' },
-    { id: 'clearance_discount', label: 'Clearance & Discounts' },
-    { id: 'counter_queue', label: 'Counter Optimization' },
-    { id: 'staffing_manpower', label: 'Staffing Allocation' },
-    { id: 'layout_density', label: 'Shelf Congestion' },
-    { id: 'seasonal_shift', label: 'Winter Shift' },
+    { id: 'all', label: 'All Recommendations', match: () => true },
+    { id: 'inventory_restock', label: 'Stock Sourcing', match: (c) => c === 'inventory_restock' },
+    { id: 'clearance_discount', label: 'Clearance & Discounts', match: (c) => c === 'clearance_discount' },
+    { id: 'counter_queue', label: 'Counter Optimization', match: (c) => c === 'counter_queue' },
+    { id: 'staffing_manpower', label: 'Staffing Allocation', match: (c) => c === 'staffing_manpower' || c === 'staffing' },
+    { id: 'layout_density', label: 'Shelf Congestion', match: (c) => c === 'layout_density' || c === 'shelf_congestion' },
+    { id: 'seasonal_shift', label: `${calendar.ritu.name.split(' ')[0]} Shift`, match: (c) => c === 'seasonal_shift' },
   ];
 
-  const filteredRecs = recommendations.filter(r => {
-    if (selectedCategory === 'all') return true;
-    return r.category === selectedCategory;
-  });
+  const activeCategory = categories.find(c => c.id === selectedCategory) || categories[0];
+  const filteredRecs = recommendations.filter(r => activeCategory.match(r.category));
 
   const pendingCount = recommendations.filter(r => r.status === 'pending').length;
   const approvedCount = recommendations.filter(r => r.status === 'approved').length;
@@ -88,7 +90,7 @@ export default function AiRecommendationsModal({
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                Autonomous real-time directives synthesized from 3 edge cameras, 60-day time-series history, upcoming Indian festivals (Chhath & Tulsi Vivah), and winter weather dynamics.
+                Autonomous real-time directives synthesized from 3 edge cameras, time-series history, upcoming Indian festivals ({primaryFest.shortName}{secondaryFest ? ` & ${secondaryFest.shortName}` : ''}), and {calendar.ritu.name} dynamics.
               </p>
             </div>
           </div>
@@ -148,12 +150,51 @@ export default function AiRecommendationsModal({
           </div>
         </div>
 
+        {/* 2b. Real-Time Day & Occasion Counter/Employee Allocation Strip */}
+        <div className="px-5 py-2.5 bg-indigo-50/70 border-b border-indigo-200/80 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-indigo-200/70">
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">
+                Today · {calendar.formattedDate} ({calendar.todayOperations.reasonLabel})
+              </span>
+              <span className="text-[11px] text-slate-600 truncate block">
+                {calendar.todayOperations.breakdownText}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">
+                {calendar.todayOperations.countersNeeded}/{calendar.todayOperations.totalCounters} Counters
+              </span>
+              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
+                {calendar.todayOperations.employeesNeeded} Employees
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-amber-200/80">
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+                {primaryFest.shortDateLabel} · Due to {primaryFest.shortName}
+              </span>
+              <span className="text-[11px] text-slate-600 truncate block">
+                {primaryFest.operationalPlan.breakdownText}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">
+                {primaryFest.operationalPlan.countersNeeded}/{primaryFest.operationalPlan.totalCounters} Counters
+              </span>
+              <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-900 font-bold">
+                {primaryFest.operationalPlan.employeesNeeded} Employees
+              </span>
+            </div>
+          </div>
+        </div>
+
         {/* 3. Category Filter Tabs */}
         <div className="px-5 pt-3 pb-2 border-b border-slate-200 flex items-center gap-2 overflow-x-auto bg-white">
           {categories.map(cat => {
-            const count = cat.id === 'all' 
-              ? recommendations.length 
-              : recommendations.filter(r => r.category === cat.id).length;
+            const count = recommendations.filter(r => cat.match(r.category)).length;
 
             return (
               <button
@@ -225,6 +266,21 @@ export default function AiRecommendationsModal({
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {rec.summary}
                     </p>
+
+                    {(rec.details?.countersNeeded || rec.details?.employeesNeeded) && (
+                      <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[11px]">
+                        {rec.details.countersNeeded && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">
+                            Counters Needed: {rec.details.countersNeeded}
+                          </span>
+                        )}
+                        {rec.details.employeesNeeded && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+                            Employees Needed: {rec.details.employeesNeeded}
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Financial & Operational Highlight Bar */}
                     {rec.details.financialBreakdown && (
@@ -358,7 +414,7 @@ export default function AiRecommendationsModal({
             {/* Drawer Body Content */}
             <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs text-slate-700">
               {/* Context Tag Cloud */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Upcoming Event</span>
                   <span className="font-semibold text-slate-800">{activeDetailRec.details.targetFestival}</span>
@@ -371,7 +427,25 @@ export default function AiRecommendationsModal({
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Camera Source</span>
                   <span className="font-semibold text-blue-700">{activeDetailRec.details.cameraSource}</span>
                 </div>
+                {(activeDetailRec.details.countersNeeded || activeDetailRec.details.employeesNeeded) && (
+                  <>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Counters Needed</span>
+                      <span className="font-semibold text-indigo-700">{activeDetailRec.details.countersNeeded || `${calendar.todayOperations.countersNeeded} of 4 Counters`}</span>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Employees Needed</span>
+                      <span className="font-semibold text-emerald-700">{activeDetailRec.details.employeesNeeded || `${calendar.todayOperations.employeesNeeded} Employees`}</span>
+                    </div>
+                  </>
+                )}
               </div>
+
+              {activeDetailRec.details.occasionSummary && (
+                <div className="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 text-indigo-950 font-medium">
+                  {activeDetailRec.details.occasionSummary}
+                </div>
+              )}
 
               {/* 1. Computer Vision & Data Evidence */}
               <div>

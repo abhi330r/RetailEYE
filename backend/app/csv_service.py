@@ -111,7 +111,10 @@ class CSVDatabaseService:
 
     def generate_live_event(self) -> Dict[str, Any]:
         """Generate a real-time live event detected by the cameras."""
+        from .calendar_context import get_realtime_calendar_context
         now = datetime.now()
+        cal = get_realtime_calendar_context(now)
+        festival_label = cal["active_festival_label"]
         date_str = now.strftime("%Y-%m-%d")
         time_str = now.strftime("%H:%M:%S")
         
@@ -134,13 +137,13 @@ class CSVDatabaseService:
                 "camera_id": "cam_02",
                 "date": date_str,
                 "time": time_str,
-                "festival": "Chhath Puja Prep",
+                "festival": festival_label,
                 "message": f"Camera 2 (Shelf) detected item pickup: {prod} ({qty} units @ ₹{price})",
                 "record": {
                     "record_id": f"INV-{random.randint(9000, 9999)}",
                     "date": date_str,
                     "time": time_str,
-                    "festival": "Chhath Puja Prep",
+                    "festival": festival_label,
                     "camera_id": "cam_02",
                     "shelf_id": shelf,
                     "product_name": prod,
@@ -162,13 +165,13 @@ class CSVDatabaseService:
                 "camera_id": "cam_01" if "Entrance" in zone else "cam_02",
                 "date": date_str,
                 "time": time_str,
-                "festival": "Chhath Puja Prep",
+                "festival": festival_label,
                 "message": f"Camera detected group entering {zone}: {people} shoppers active",
                 "record": {
                     "record_id": f"SA-{random.randint(9000, 9999)}",
                     "date": date_str,
                     "time": time_str,
-                    "festival": "Chhath Puja Prep",
+                    "festival": festival_label,
                     "camera_id": "cam_01" if "Entrance" in zone else "cam_02",
                     "zone": zone,
                     "people_detected": people,
@@ -187,13 +190,13 @@ class CSVDatabaseService:
                 "camera_id": "cam_03",
                 "date": date_str,
                 "time": time_str,
-                "festival": "Chhath Puja Prep",
+                "festival": festival_label,
                 "message": f"Camera 3 (Checkout): {counter} has {q_len} people waiting",
                 "record": {
                     "record_id": f"QM-{random.randint(9000, 9999)}",
                     "date": date_str,
                     "time": time_str,
-                    "festival": "Chhath Puja Prep",
+                    "festival": festival_label,
                     "camera_id": "cam_03",
                     "counter_name": counter,
                     "people_in_queue": q_len,
